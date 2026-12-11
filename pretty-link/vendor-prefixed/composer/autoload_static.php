@@ -4,7 +4,7 @@
 
 namespace PrettyLinks\Composer\Autoload;
 
-class ComposerStaticInit5435db87bafeb8d65df080300456c89e
+class ComposerStaticInitc39b66f8a5d785cd57ec5c028db3a25f
 {
     public static $files = array (
         '6381d01c0284a4425b18527a16135f70' => __DIR__ . '/..' . '/mustangostang/spyc/Spyc.php',
@@ -97,6 +97,15 @@ class ComposerStaticInit5435db87bafeb8d65df080300456c89e
 
     public static $classMap = array (
         'PrettyLinks\\Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'PrettyLinks\\Abilities\\Ability' => __DIR__ . '/../..' . '/src/Abilities/Ability.php',
+        'PrettyLinks\\Abilities\\ActivityLog' => __DIR__ . '/../..' . '/src/Abilities/ActivityLog.php',
+        'PrettyLinks\\Abilities\\Announcement' => __DIR__ . '/../..' . '/src/Abilities/Announcement.php',
+        'PrettyLinks\\Abilities\\Connection' => __DIR__ . '/../..' . '/src/Abilities/Connection.php',
+        'PrettyLinks\\Abilities\\ContentLinker' => __DIR__ . '/../..' . '/src/Abilities/ContentLinker.php',
+        'PrettyLinks\\Abilities\\LiteSettings' => __DIR__ . '/../..' . '/src/Abilities/LiteSettings.php',
+        'PrettyLinks\\Abilities\\Registrar' => __DIR__ . '/../..' . '/src/Abilities/Registrar.php',
+        'PrettyLinks\\Abilities\\Settings' => __DIR__ . '/../..' . '/src/Abilities/Settings.php',
+        'PrettyLinks\\Abilities\\SettingsRegistry' => __DIR__ . '/../..' . '/src/Abilities/SettingsRegistry.php',
         'PrettyLinks\\Addons\\AddonInstallSkin' => __DIR__ . '/../..' . '/src/Addons/AddonInstallSkin.php',
         'PrettyLinks\\Addons\\AddonInstaller' => __DIR__ . '/../..' . '/src/Addons/AddonInstaller.php',
         'PrettyLinks\\Admin\\AdminBar' => __DIR__ . '/../..' . '/src/Admin/AdminBar.php',
@@ -331,6 +340,7 @@ class ComposerStaticInit5435db87bafeb8d65df080300456c89e
         'PrettyLinks\\Repositories\\Links' => __DIR__ . '/../..' . '/src/Repositories/Links.php',
         'PrettyLinks\\Rest\\CacheControl' => __DIR__ . '/../..' . '/src/Rest/CacheControl.php',
         'PrettyLinks\\Rest\\Controllers\\AddonsController' => __DIR__ . '/../..' . '/src/Rest/Controllers/AddonsController.php',
+        'PrettyLinks\\Rest\\Controllers\\AiController' => __DIR__ . '/../..' . '/src/Rest/Controllers/AiController.php',
         'PrettyLinks\\Rest\\Controllers\\BaseController' => __DIR__ . '/../..' . '/src/Rest/Controllers/BaseController.php',
         'PrettyLinks\\Rest\\Controllers\\ClicksController' => __DIR__ . '/../..' . '/src/Rest/Controllers/ClicksController.php',
         'PrettyLinks\\Rest\\Controllers\\LicenseController' => __DIR__ . '/../..' . '/src/Rest/Controllers/LicenseController.php',
@@ -439,9 +449,9 @@ class ComposerStaticInit5435db87bafeb8d65df080300456c89e
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit5435db87bafeb8d65df080300456c89e::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit5435db87bafeb8d65df080300456c89e::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit5435db87bafeb8d65df080300456c89e::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitc39b66f8a5d785cd57ec5c028db3a25f::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitc39b66f8a5d785cd57ec5c028db3a25f::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitc39b66f8a5d785cd57ec5c028db3a25f::$classMap;
 
         }, null, ClassLoader::class);
     }

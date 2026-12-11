@@ -9,10 +9,12 @@ use PrettyLinks\Bootstrap;
 use PrettyLinks\GroundLevel\Mothership\AbstractPluginConnection;
 use PrettyLinks\GroundLevel\Support\Contracts\Arrayable;
 use PrettyLinks\GroundLevel\Mothership\Api\Request\LicenseActivations;
+use PrettyLinks\GroundLevel\Mothership\Api\Response;
 use PrettyLinks\GroundLevel\Mothership\Credentials;
 use PrettyLinks\GroundLevel\Mothership\Manager\AddonsManager;
 use PrettyLinks\GroundLevel\Mothership\Manager\LicenseManager as MothershipLicenseManager;
 use PrettyLinks\GroundLevel\Mothership\Transients\ActivationTransient;
+use PrettyLinks\GroundLevel\Support\AdminNotices;
 
 /**
  * Thin Pretty Links facade over ground-level-mothership's licensing services.
@@ -460,6 +462,8 @@ class LicenseManager
         // Shed any lingering v3 `prli_license_key` so the UI doesn't resurrect
         // it via resolveLicenseKey()'s legacy fallback after deactivation.
         delete_option('prli_license_key');
+        // The seat on that domain is released; a new activation uses the v3 form.
+        delete_option(MothershipConnector::OPTION_ACTIVATION_DOMAIN);
 
         if ($result->isFailure()) {
             // This is not the "server refused" path. GL reports an API
@@ -718,6 +722,8 @@ class LicenseManager
         }
         set_transient(self::TRANSIENT_VERIFY_ATTEMPT, time(), self::VERIFY_RETRY);
 
+        $this->maybeAdoptActivationDomain();
+
         $before = $this->edition();
 
         $this->mothership()->checkLicenseActivationStatus();
@@ -757,15 +763,17 @@ class LicenseManager
             return false;
         }
 
-        $domain = $this->credentials()->getDomain();
-        if ($domain === '') {
-            return false;
-        }
-
         if (get_transient(self::TRANSIENT_RECHECK_ATTEMPT)) {
             return false;
         }
         set_transient(self::TRANSIENT_RECHECK_ATTEMPT, time(), self::RECHECK_RETRY);
+
+        $this->maybeAdoptActivationDomain();
+
+        $domain = $this->credentials()->getDomain();
+        if ($domain === '') {
+            return false;
+        }
 
         $activation = $this->container()
             ->get(LicenseActivations::class)
@@ -787,6 +795,107 @@ class LicenseManager
         $this->fireEditionChangedIfDifferent($before);
 
         return true;
+    }
+
+    /**
+     * Work out, once, which domain this site's license is registered under.
+     *
+     * 4.0.x activated under the `siteurl` host as-is ({@see
+     * MothershipConnector::legacyDomain()}); v3 and now v4 use the `home` host
+     * without `www.` ({@see MothershipConnector::canonicalDomain()}). On a
+     * `www.` or WordPress-in-a-subfolder site those differ, and the server
+     * matches exactly, so checking the wrong one revokes a good license (#1030).
+     * Asks for the v3 form first, then the 4.0.x form, and stores the one the
+     * server knows. If the v3 form isn't registered, the 4.0.x form is kept
+     * unless the server says that one isn't either. An expired license or a
+     * server error on the v3 lookup leaves it undecided for the next attempt. Runs before the
+     * twice-daily status check and on the admin verify/recover paths, so it
+     * lands before anything can revoke.
+     *
+     * @return void
+     */
+    public function maybeAdoptActivationDomain(): void
+    {
+        if (get_option(MothershipConnector::OPTION_ACTIVATION_DOMAIN) !== false) {
+            return;
+        }
+
+        $connector = new MothershipConnector();
+        $canonical = $connector->canonicalDomain();
+        $legacy    = $connector->legacyDomain();
+        if ($legacy === '' || $legacy === $canonical) {
+            return;
+        }
+
+        $key = $this->credentials()->getLicenseKey();
+        if ($key === '') {
+            return;
+        }
+
+        $response = $this->lookUpActivation($key, $canonical);
+        if (!self::notRegistered($response)) {
+            if (!$response->isError()) {
+                update_option(MothershipConnector::OPTION_ACTIVATION_DOMAIN, $canonical, false);
+            }
+            return;
+        }
+
+        // Not on the v3 domain, so the 4.0.x one is the only one that can
+        // still be right. Keep it even if this lookup fails, or the status
+        // check that runs next would ask for the v3 domain and revoke.
+        $response = $this->lookUpActivation($key, $legacy);
+        $adopted  = self::notRegistered($response) ? $canonical : $legacy;
+        update_option(MothershipConnector::OPTION_ACTIVATION_DOMAIN, $adopted, false);
+    }
+
+    /**
+     * Looks up the key's activation on $domain, signed as $domain: the server
+     * authenticates the header domain, not the one in the path.
+     *
+     * @param  string $key    The license key.
+     * @param  string $domain The activation domain.
+     * @return Response
+     */
+    private function lookUpActivation(string $key, string $domain): Response
+    {
+        return MothershipConnector::withDomain(
+            $domain,
+            function () use ($key, $domain): Response {
+                return $this->container()
+                    ->get(LicenseActivations::class)
+                    ->retrieveLicenseActivation($key, $domain);
+            }
+        );
+    }
+
+    /**
+     * Whether the server said the key has no enabled activation on the domain.
+     * It answers 401 for that (no activation to authenticate against); GL's
+     * status check also revokes on 403/404. An expired license (403
+     * `license-expired`) or a server error says nothing about the domain.
+     *
+     * @param  Response $response The activation lookup response.
+     * @return boolean
+     */
+    private static function notRegistered(Response $response): bool
+    {
+        return in_array($response->statusCode, [401, 403, 404], true)
+            && $response->getErrorCode() !== 'license-expired';
+    }
+
+    /**
+     * Drop GL's "license revoked" notice once the license is active again.
+     *
+     * GL stores it as a persistent notice when a status check revokes the
+     * license and never removes it, so it stayed up after a re-activation or
+     * a recovery until someone dismissed it (#1033). Hooked on
+     * `prli_license_activated`, which every activation path fires.
+     *
+     * @return void
+     */
+    public function clearRevokedNotice(): void
+    {
+        $this->container()->get(AdminNotices::class)->remove('license_revoked');
     }
 
     /**

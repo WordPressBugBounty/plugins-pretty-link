@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PrettyLinks\Licensing;
 
+use PrettyLinks\Stripe\Jwt;
+
 /**
  * HTTP client for the Caseproof Auth service (auth.caseproof.com).
  *
@@ -207,7 +209,7 @@ class AuthClient
             ];
         }
 
-        $jwt = self::generateJwt([
+        $jwt = Jwt::encode([
             'email'     => $email,
             'site_uuid' => $siteUuid,
         ], $secret);
@@ -266,41 +268,6 @@ class AuthClient
     public function isConnected(): bool
     {
         return get_option(self::OPTION_ACCOUNT_EMAIL) && get_option(self::OPTION_SITE_UUID);
-    }
-
-    /**
-     * Generate a JWT signed with HS256 using the stored secret.
-     *
-     * @param array<string, mixed> $payload The claims to encode into the token body.
-     * @param string               $secret  The shared secret used to sign the token.
-     *
-     * @return string The encoded JWT.
-     */
-    public static function generateJwt(array $payload, string $secret): string
-    {
-        $header = [
-            'typ' => 'JWT',
-            'alg' => 'HS256',
-        ];
-        $hEnc   = self::base64UrlEncode((string) wp_json_encode($header));
-        $pEnc   = self::base64UrlEncode((string) wp_json_encode($payload));
-
-        $signature = hash_hmac('sha256', $hEnc . '.' . $pEnc, $secret);
-        $sEnc      = self::base64UrlEncode($signature);
-
-        return $hEnc . '.' . $pEnc . '.' . $sEnc;
-    }
-
-    /**
-     * Base64URL-encode a string (RFC 4648 url-safe alphabet, no padding).
-     *
-     * @param string $value The raw string to encode.
-     *
-     * @return string The base64url-encoded string.
-     */
-    private static function base64UrlEncode(string $value): string
-    {
-        return rtrim(strtr(base64_encode($value), '+/', '-_'), '=');
     }
 
     /**

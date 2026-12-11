@@ -153,7 +153,7 @@ class Page
      * return prlipro_options['min_role'] (v3 parity — was a Pro-only setting).
      *
      * Security note: third-party code MUST NOT reduce this below
-     * `manage_options`. Lowering the capability grants full Pretty Link
+     * `manage_options`. Lowering the capability grants full Pretty Links
      * admin access (link CRUD, settings, reports) to those users.
      *
      * @api

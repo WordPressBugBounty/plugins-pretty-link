@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PrettyLinks\Admin;
 
 use PrettyLinks\Admin\Pages\Options as OptionsPage;
+use PrettyLinks\Admin\Upsell\ProUpsell;
 
 /**
  * Plugins-screen row customizations: action links and footer text.
@@ -23,7 +24,7 @@ class PluginRow
             'settings' => '<a href="' . esc_url(admin_url('admin.php?page=' . OptionsPage::SLUG)) . '">'
                 . esc_html__('Settings', 'pretty-link')
                 . '</a>',
-            'docs'     => '<a href="https://prettylinks.com/docs" target="_blank" rel="noopener noreferrer">'
+            'docs'     => '<a href="' . esc_url(ProUpsell::tagSalesUrl('https://prettylinks.com/docs/', 'plugin-row')) . '" target="_blank" rel="noopener noreferrer">'
                 . esc_html__('Docs', 'pretty-link')
                 . '</a>',
             'license'  => '<a href="' . esc_url(admin_url('admin.php?page=' . OptionsPage::SLUG . '#license')) . '">'

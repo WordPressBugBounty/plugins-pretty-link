@@ -25,7 +25,7 @@ use PrettyLinks\Admin\Pages\Options as OptionsPage;
 final class ConnectAjax
 {
     /**
-     * Registers the Stripe Connect AJAX and option-change hooks.
+     * Registers the Stripe Connect AJAX hooks.
      *
      * @return void
      */
@@ -34,9 +34,6 @@ final class ConnectAjax
         add_action('wp_ajax_prli_stripe_connect_update_creds', [self::class, 'handleUpdateCreds']);
         add_action('wp_ajax_prli_stripe_connect_refresh', [self::class, 'handleRefresh']);
         add_action('wp_ajax_prli_stripe_connect_disconnect', [self::class, 'handleDisconnect']);
-
-        add_action('update_option_home', [self::class, 'onUrlChanged'], 10, 3);
-        add_action('update_option_siteurl', [self::class, 'onUrlChanged'], 10, 3);
     }
 
     /**
@@ -148,41 +145,6 @@ final class ConnectAjax
 
         wp_safe_redirect(self::optionsReturnUrl('disconnected'));
         exit;
-    }
-
-    /**
-     * When the site URL changes, inform the auth service so the registered
-     * domain stays in sync and webhook URLs continue to resolve.
-     *
-     * @param mixed  $oldValue The previous option value.
-     * @param mixed  $newValue The new option value.
-     * @param string $option   The option name being updated.
-     *
-     * @return void
-     */
-    public static function onUrlChanged($oldValue, $newValue, string $option): void
-    {
-        unset($option);
-        if ((string) $oldValue === (string) $newValue) {
-            return;
-        }
-
-        $oldSiteUrl = (string) get_option('prli_old_site_url', get_site_url());
-        if ($oldSiteUrl === get_site_url()) {
-            return;
-        }
-
-        if (!defined('PRLI_AUTH_SERVICE_URL') || !defined('PRLI_AUTH_SERVICE_DOMAIN')) {
-            return;
-        }
-
-        $jwt = Jwt::encode(['site_uuid' => (string) get_option('prli_authenticator_site_uuid')]);
-        wp_remote_post(constant('PRLI_AUTH_SERVICE_URL') . '/api/domains/update', [
-            'headers' => Jwt::header($jwt, (string) constant('PRLI_AUTH_SERVICE_DOMAIN')),
-            'body'    => ['domain' => (string) wp_parse_url(get_site_url(), PHP_URL_HOST)],
-        ]);
-
-        update_option('prli_old_site_url', get_site_url());
     }
 
     /**

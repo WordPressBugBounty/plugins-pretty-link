@@ -7,7 +7,7 @@ namespace PrettyLinks\Integrations;
 use PrettyLinks\Options\Store;
 
 /**
- * One-click registration of Pretty Link's tracking cookies into the
+ * One-click registration of Pretty Links' tracking cookies into the
  * CookieYes / Cookie Law Info plugin's cookie database so consent banners
  * accurately list them. See docs/COOKIES.md for the cookie catalog and
  * consent rationale.
@@ -202,7 +202,7 @@ class CookieYes
     }
 
     /**
-     * Catalog of Pretty Link cookies registered in CookieYes. Mirrors
+     * Catalog of Pretty Links cookies registered in CookieYes. Mirrors
      * docs/COOKIES.md — keep in sync.
      *
      * @return array<int, array<string, mixed>>

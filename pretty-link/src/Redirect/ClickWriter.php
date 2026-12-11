@@ -127,7 +127,8 @@ class ClickWriter
      * Shared implementation for normal/extended modes: INSERT one row into
      * `prli_clicks`, bump the fast-read counters on `prli_links`, fire the
      * `prli_click_written` action. Bot-blocked hits return early and write
-     * nothing. `$parseUserAgent=true` enables Matomo UA parsing (extended).
+     * nothing, and a failed INSERT counts nothing. `$parseUserAgent=true`
+     * enables Matomo UA parsing (extended).
      *
      * @param  integer $linkId         The link id being clicked.
      * @param  boolean $parseUserAgent Whether to run Matomo UA parsing (extended mode).
@@ -173,13 +174,19 @@ class ClickWriter
 
         $table = $this->db->prefix . 'prli_clicks';
 
-        $this->db->insert(
+        // Values taken from the request (headers, cookie, IP filter, and the
+        // browser/version/OS parsed from the UA) go through fitColumn():
+        // wpdb::insert() refuses the WHOLE row when one of them is longer
+        // than its column or holds invalid UTF-8, so a single long Referer
+        // used to lose the click. country too: a plp_locate_by_ip filter can
+        // set it to anything. device_type is one of a fixed set.
+        $inserted = $this->db->insert(
             $table,
             [
                 'link_id'     => $linkId,
                 'created_at'  => current_time('mysql', true),
-                'ip'          => $ip,
-                'vuid'        => $vuid,
+                'ip'          => $this->fitColumn($table, 'ip', $ip),
+                'vuid'        => $this->fitColumn($table, 'vuid', $vuid),
                 // Reverse DNS is NOT resolved here. This runs post-response so
                 // the visitor never waits, but the PHP-FPM worker does, and
                 // resolver timeouts are commonly 5s+ — on a spike against IPs
@@ -187,13 +194,13 @@ class ClickWriter
                 // rows are stamped later by HostBackfillJob on the Resque
                 // worker, the same treatment the geo lookup already gets.
                 'host'        => '',
-                'uri'         => $uri,
-                'referer'     => $referer,
-                'country'     => $country,
-                'browser'     => $userAgent,
-                'btype'       => (string) ($device['btype'] ?? ''),
-                'bversion'    => (string) ($device['bversion'] ?? ''),
-                'os'          => (string) ($device['os'] ?? ''),
+                'uri'         => $this->fitColumn($table, 'uri', $uri),
+                'referer'     => $this->fitColumn($table, 'referer', $referer),
+                'country'     => $this->fitColumn($table, 'country', $country),
+                'browser'     => $this->fitColumn($table, 'browser', $userAgent),
+                'btype'       => $this->fitColumn($table, 'btype', (string) ($device['btype'] ?? '')),
+                'bversion'    => $this->fitColumn($table, 'bversion', (string) ($device['bversion'] ?? '')),
+                'os'          => $this->fitColumn($table, 'os', (string) ($device['os'] ?? '')),
                 'device_type' => (string) ($device['type'] ?? ''),
                 'user_id'     => $userId > 0 ? $userId : null,
                 'robot'       => $isBot ? 1 : 0,
@@ -218,6 +225,13 @@ class ClickWriter
                 '%d',
             ]
         );
+
+        // No row, nothing to count. Bumping the counters anyway is what left
+        // the Links list showing more Uniques than Clicks (Clicks there is a
+        // COUNT of prli_clicks rows, Uniques the cached column).
+        if ($inserted === false) {
+            return;
+        }
 
         $clickId = (int) $this->db->insert_id;
 
@@ -249,6 +263,27 @@ class ClickWriter
         if ($parseUserAgent && $clickId > 0) {
             HostBackfillJob::requestDrain();
         }
+    }
+
+    /**
+     * `$value` made to fit `$column`, using core's
+     * wpdb::strip_invalid_text_for_column(): the same check insert() runs, so
+     * the result always passes it. Truncates by characters (by bytes on a
+     * latin1 table, never mid-character) and drops invalid UTF-8. v3 stored
+     * the same rows, truncated by MySQL's non-strict mode.
+     *
+     * On a column lookup error the value comes back unchanged and the insert
+     * then fails on that same lookup.
+     *
+     * @param  string $table  Full table name.
+     * @param  string $column Column the value is stored in.
+     * @param  string $value  Raw value.
+     * @return string
+     */
+    private function fitColumn(string $table, string $column, string $value): string
+    {
+        $fitted = $this->db->strip_invalid_text_for_column($table, $column, $value);
+        return is_string($fitted) ? $fitted : $value;
     }
 
     /**

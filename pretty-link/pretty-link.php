@@ -3,13 +3,13 @@
 // phpcs:disable Squiz.Commenting.FileComment, Squiz.Commenting.BlockComment -- WP plugin header, not a docblock.
 /*
 Plugin Name: Pretty Links
-Plugin URI: https://prettylinks.com/pl/plugin-uri
-Description: Shrink, track and share any URL using your website and brand.
+Plugin URI: https://prettylinks.com/
+Description: Branded, trackable short links on your own domain, for everything you share. Now with AI that manages them for you.
 Author: Pretty Links
 Author URI: https://prettylinks.com
-Version: 4.0.18
+Version: 4.0.19
 Requires at least: 6.5
-Requires PHP: 7.4
+Requires PHP: 8.1
 License: GPLv2 or later
 Text Domain: pretty-link
 Domain Path: /languages

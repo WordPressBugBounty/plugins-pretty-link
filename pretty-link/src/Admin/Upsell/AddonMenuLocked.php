@@ -20,9 +20,9 @@ use PrettyLinks\Licensing\ProState;
  *     is on disk but currently deactivated; or
  *   - renders an upgrade-pitch card if the plugin isn't installed at all.
  *
- * Subclasses declare the four required constants (slug, plugin file,
- * feature ID, menu label/position) and the base class handles
- * registration + render. Mirrors {@see CustomReportsLocked} for the
+ * Subclasses declare the required constants (slug, plugin file, feature
+ * ID, menu position) plus pageTitle() and menuLabel(), and the base class
+ * handles registration + render. Mirrors {@see CustomReportsLocked} for the
  * Pro-bundled "Custom Reports" page, but gates on add-on presence
  * rather than `ProState::isProInstalled()`.
  */
@@ -42,11 +42,6 @@ abstract class AddonMenuLocked
      * Feature ID in `ProUpsell::features()` — drives card label/summary.
      */
     protected const FEATURE_ID = '';
-
-    /**
-     * Sidebar entry text (the formal product name lives in `pageTitle()`).
-     */
-    protected const MENU_LABEL = '';
 
     /**
      * Sub-menu position passed to `add_submenu_page()`.
@@ -84,7 +79,7 @@ abstract class AddonMenuLocked
 
         $menuTitle = sprintf(
             '%s <span class="prli-menu-pro-badge">%s</span>',
-            esc_html(static::MENU_LABEL),
+            esc_html(static::menuLabel()),
             $badge
         );
 
@@ -197,4 +192,11 @@ abstract class AddonMenuLocked
      * longer than the sidebar label.
      */
     abstract protected static function pageTitle(): string;
+
+    /**
+     * Sidebar entry text (the formal product name lives in `pageTitle()`).
+     *
+     * @return string The translated sidebar label.
+     */
+    abstract protected static function menuLabel(): string;
 }

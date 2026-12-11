@@ -7,6 +7,7 @@ namespace PrettyLinks\Rest;
 use PrettyLinks\Admin\Page;
 use PrettyLinks\GroundLevel\Container\Container;
 use PrettyLinks\Rest\Controllers\AddonsController;
+use PrettyLinks\Rest\Controllers\AiController;
 use PrettyLinks\Rest\Controllers\ClicksController;
 use PrettyLinks\Rest\Controllers\LicenseController;
 use PrettyLinks\Rest\Controllers\LinksController;
@@ -76,6 +77,7 @@ class Router
         (new StripeController($this->container))->register();
         (new AddonsController($this->container))->register();
         (new PreferencesController($this->container))->register();
+        (new AiController($this->container))->register();
     }
 
     /**

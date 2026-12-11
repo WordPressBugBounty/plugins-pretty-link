@@ -94,13 +94,13 @@ final class PlanCatalog
             ],
             self::ADDON_DEVELOPER_TOOLS  => [
                 'label'   => __('Developer Tools', 'pretty-link'),
-                'summary' => __('Wire Pretty Links into the rest of your stack. Token-authenticated REST endpoints and signed webhooks connect it to Make, Zapier, n8n, your own dashboards or your CI.', 'pretty-link'),
+                'summary' => __('Wire Pretty Links into the rest of your stack. A token-authenticated REST API and signed webhooks connect it to Make, Zapier, n8n, your dashboards or your CI.', 'pretty-link'),
                 'url'     => 'https://prettylinks.com/add-ons/developer-tools/',
                 'plans'   => [self::PLAN_MARKETER, self::PLAN_EXECUTIVE],
             ],
             self::ADDON_PRODUCT_DISPLAYS => [
                 'label'   => __('Product Displays', 'pretty-link'),
-                'summary' => __('Turn a mention into a storefront. Build product cards with image, price and buy button, drop them into any post by shortcode or block, and track every click through as a pretty link.', 'pretty-link'),
+                'summary' => __('Turn a mention into a storefront. Drop styled product cards or grids into any post, page or Bio page by shortcode or block, with every button tracked as a pretty link.', 'pretty-link'),
                 'url'     => 'https://prettylinks.com/add-ons/product-displays/',
                 'plans'   => [self::PLAN_EXECUTIVE],
             ],
@@ -118,7 +118,7 @@ final class PlanCatalog
             ],
             self::ADDON_USER_LINKS       => [
                 'label'   => __('User Links', 'pretty-link'),
-                'summary' => __('Let your team or members make their own short links on a front-end page. They get self-service, you keep one branded, tracked link namespace and hand out no wp-admin logins.', 'pretty-link'),
+                'summary' => __('Let your team or members make their own short links on a front-end page. They get self-service, you keep one tracked, branded link namespace and never hand out wp-admin logins.', 'pretty-link'),
                 'url'     => 'https://prettylinks.com/add-ons/user-links/',
                 'plans'   => [self::PLAN_EXECUTIVE],
             ],

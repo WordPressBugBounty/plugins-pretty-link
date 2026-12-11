@@ -1,33 +1,80 @@
-=== PrettyLinks – Affiliate Link Management, URL Shortener, Link Cloaking, Tracking & Branded Short Links ===
+=== Pretty Links – URL Shortener, Branded Links, Link Tracking, Affiliate Links & AI Link Management ===
 Contributors: supercleanse, cartpauj
 Donate link: https://prettylinks.com
-Tags: affiliate links, url shortener, link cloaking, link tracking, link management
+Tags: url shortener, link tracking, affiliate links, link management, ai
 Requires at least: 6.5
-Requires PHP: 7.4
+Requires PHP: 8.1
 Tested up to: 7.1
-Stable tag: 4.0.18
+Stable tag: 4.0.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-🌠 Shorten, brand, and track any URL on your own domain. Keep your links — and your data — where they belong. 🔗
+🌠 Branded, trackable short links on your own domain, for everything you share. Now with AI that manages them for you. 🤖
 
 == Description ==
 
-PrettyLinks takes any long, ugly URL and turns it into a short, branded link on your own domain. So instead of sharing some endless affiliate string, you share `yoursite.com/recommends/widget` — clean, memorable, and unmistakably yours. No more renting your links from bit.ly, tinyurl.com, or whichever shortener raised its prices this year.
+Pretty Links turns long, messy URLs into short links on your own domain. Your newsletter link becomes `yoursite.com/spring`. Your podcast episode becomes `yoursite.com/ep42`. That product you keep recommending becomes `yoursite.com/recommends/widget`.
 
-Here's the part people love most: your links and your click data live on your site, not someone else's. You own the branding. You keep the analytics. And if a destination URL ever changes, you update it once and every link you've ever shared just keeps working.
+Short, easy to remember, and clearly yours. And you're not renting them from bit.ly or anyone else.
 
-## Why people pick PrettyLinks 🌠
+## Own your links, your clicks, and your data 🔑
 
-If you share links for a living — affiliate marketers, bloggers, podcasters, social media folks — you want three things: links that look professional, the freedom to change where they point, and a real picture of what's getting clicked. PrettyLinks does all three. Every click is logged with referrer, browser, OS, and host, so you're never guessing about what's working.
+Everything lives on your site, not someone else's.
 
-And version 4.0 is a big one. We rebuilt the whole thing from scratch on a fast, modern React admin, then added smarter bot filtering, built-in privacy controls, and CSV link importing — all of it free.
+* **Your domain.** People see your name on every link, which they trust a lot more than a random short URL. It also helps with ad blockers, privacy browsers and spam filters, which often block shared shorteners like bit.ly but usually leave links on your own site alone.
+* **Your clicks.** Clicks get counted on your own server when someone follows the link. There's no tracking script for an ad blocker to stop, so your numbers aren't missing people.
+* **Your data.** Your links and click history are stored in your own WordPress database, and you can export them to CSV whenever you like. If a shortener raises its prices or shuts down, you don't care.
+* **Links that keep working.** If a destination changes, update it once and every link you've already shared still works.
+
+## Who uses Pretty Links 🙌
+
+* **Creators.** A short link for every video, post and episode, plus stats on what your audience actually clicks. Got brand deals? Give each sponsor their own link and show them exactly how many people clicked, which makes the next deal an easier sell. Pro adds [Link in Bio](https://prettylinks.com/add-ons/?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=who) pages and QR codes.
+* **Newsletter writers and marketers.** See exactly what readers click, by date and by link. Pro adds UTM tags, split tests, and breakdowns by country and device.
+* **People selling their own stuff.** Turn any link into a Stripe checkout with PrettyPay™ and get paid directly.
+* **Affiliate publishers.** Swap ugly affiliate URLs for clean links you can update in one place. Pro adds cloaking, keyword auto-linking, geo targeting, and alerts when a link breaks.
+* **Small teams and agencies.** Keep hundreds of links organized in one place, and let an AI assistant handle the busywork.
+
+Every click is logged with the referrer, browser, OS and host, and the plugin keeps getting better: a fast new admin, better bot filtering, privacy controls, free CSV import, and now AI.
+
+## New: manage your links with AI 🤖
+
+You can now ask an AI assistant to handle your links for you. Pretty Links works with **Claude**, **OpenAI Codex**, **Cursor**, **VS Code** and other apps that support MCP (the Model Context Protocol). Connect it once, then just ask:
+
+* *"Make a link called /spring-sale that goes to my new landing page."*
+* *"Which 10 links got the most clicks last month?"*
+* *"Point /deal at the new offer, and make it nofollow and sponsored."*
+* *"Copy /spring-sale as /summer-sale."*
+* *"How's /newsletter doing this week compared to last week?"*
+* *"Find where I've mentioned Lumen camera bags and link them to /lumen. Show me first."*
+* *"The Lumen deal ended. Swap /lumen for /northwind everywhere I've used it."*
+* *"Set up Pretty Links for my podcast: new links should be 301, nofollow and sponsored."*
+* *"Why aren't my clicks showing dates and referrers?"*
+
+It all happens on your own WordPress site, using your own account's permissions.
+
+**Already connected Claude or another assistant to your WordPress site?** Then you're done. Pretty Links shows up there on its own.
+
+**It's free, and you stay in charge:**
+
+* **Read-only to start.** Out of the box it can look things up and run reports, but it can't change anything until you let it.
+* **You decide what's allowed.** Switch whole areas on or off, like "Create & edit links" or "Trash & restore links", and turn read-only back on any time.
+* **It asks before it edits your content.** When adding, removing or swapping links in your posts and pages, it shows you each spot first, only edits plain text, and saves a revision you can roll back.
+* **Settings stay locked until you unlock them.** It can look up your settings to answer questions, but changing them has its own switch, which starts off. Even then it has to warn you and get a yes before any change that could break links or delete click history, and it never touches passwords, keys or who has access.
+* **You can see what it did.** An activity log shows every action it took on your links over the last 90 days.
+* **No extra accounts or fees from us.** It runs on the free official WordPress MCP Adapter plugin, and Pretty Links can install that for you in one click.
+
+To set it up, go to **Pretty Links → Options → AI (MCP)**, install the MCP Adapter plugin, click **Create password & fill it in**, and paste the result into your assistant. It takes a couple of minutes. [Setup guide](https://prettylinks.com/docs/connect-ai-assistants/?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=ai).
+
+**Pretty Links Pro** lets your assistant do a lot more, like *"Send Canadian visitors on /deal to the .ca store"* or *"Add a button for /deal to my Instagram bio page."* It can set up geo, device and time targeting, split tests, expiring links and conversion reports, break clicks down by country, device and browser, sort links into categories, and check for broken links. The Pro add-ons work with it too, so it can build Link in Bio pages, create product displays, set up splash pages, add UTM tags and manage webhooks.
 
 ## PrettyPay™ Links 💵
 
-Want to sell something? PrettyPay™ lets you spin up a one-click Stripe checkout link and share it anywhere — e-books, courses, downloads, subscriptions, you name it. It all runs through your own domain and brand. Share the link, get paid. No store required.
+Want to sell something? PrettyPay™ turns a link into a Stripe checkout you can share anywhere, for e-books, courses, downloads or subscriptions. It runs on your own domain, and you don't need a store.
 
-## Lite Features ✔️
+## Features ✔️
+
+**[🤖 Manage Links with AI (MCP)](https://prettylinks.com/docs/connect-ai-assistants/?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=ai)**
+Ask Claude, Codex, Cursor or another MCP-compatible assistant to create links, edit them and pull click reports. Read-only mode, on/off switches and an activity log keep you in control.
 
 **[🔗 Branded Short Links on Your Own Domain](https://prettylinks.com/about?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=features)**
 Turn any long URL into a clean, branded short link in seconds.
@@ -35,17 +82,17 @@ Turn any long URL into a clean, branded short link in seconds.
 **[💰 PrettyPay™ Stripe Checkout Links](https://prettylinks.com/docs/prettypay-links/?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=features)**\*
 Create one-click payment links with Stripe. Share anywhere and start selling instantly.
 
-**[🔃 301, 302 and 307 Redirects](https://prettylinks.com/about?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=features)**
-Choose between Permanent (301) and Temporary (302/307) redirects per link.
+**[🔃 301 and 302 Redirects](https://prettylinks.com/about?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=features)**
+Choose between Permanent (301) and Temporary (302) redirects per link.
 
 **[⚙️ Custom or Auto-Generated Slugs](https://prettylinks.com/about?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=features)**
-Pick your own slug or let PrettyLinks generate one. Reserved Slug Patterns protect critical WordPress paths from accidental collisions.
+Pick your own slug or let Pretty Links generate one. Reserved Slug Patterns protect critical WordPress paths from accidental collisions.
 
 **[🔎 Click & Unique-Click Tracking](https://prettylinks.com/about?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=features)**
 Every click logged with referrer, IP, browser, OS, and host data.
 
-**[🤖 Modern Bot Filtering](https://prettylinks.com/about?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=features)**
-Keep AI crawlers and bots out of your stats out of the box — with Cloudflare bot-header support and your own custom user-agent rules.
+**[🛡️ Modern Bot Filtering](https://prettylinks.com/about?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=features)**
+Keeps AI crawlers and other bots out of your stats out of the box. Supports Cloudflare's bot headers and your own user-agent rules.
 
 **[🔐 Built-In Privacy Controls](https://prettylinks.com/about?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=features)**
 IP anonymization and a configurable click-retention window help you stay GDPR-friendly.
@@ -54,7 +101,7 @@ IP anonymization and a configurable click-retention window help you stay GDPR-fr
 Filter charts by date range, link, and unique vs. total clicks.
 
 **[⬆️⬇️ CSV Import & Export](https://prettylinks.com/about?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=features)**
-Bulk-import links from a spreadsheet and export click history to CSV anytime — link importing is now free.
+Import links in bulk from a spreadsheet, and export your click history to CSV any time. Importing is free.
 
 **[🖱️ One-Click Sharing & Copy](https://prettylinks.com/about?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=features)**
 Copy any link to the clipboard from the links list, the editor, or a Gutenberg block.
@@ -62,19 +109,16 @@ Copy any link to the clipboard from the links list, the editor, or a Gutenberg b
 **[💡 Modern Admin Experience](https://prettylinks.com/about?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=features)**
 A fast, clean React-based admin UI with bulk actions, one-click duplicate, and auto-saving options.
 
-... and much more. [Visit our site](https://prettylinks.com?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=home) to see everything PrettyLinks can do.
+... and much more. [Visit our site](https://prettylinks.com?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=home) to see everything Pretty Links can do.
 
 \* Pro users pay no added processing fees. Free users have a small 3% per-transaction fee added on PrettyPay™ links.
 
-## PrettyLinks Pro 💪
+## Pretty Links Pro 💪
 
-When you're ready for more, *PrettyLinks Pro* adds the automation, advanced redirects, and deeper reporting that power users tend to grow into:
+When you're ready for more, *Pretty Links Pro* adds the automation, advanced redirects, and deeper reporting that power users tend to grow into:
 
-* [**Keyword & URL Replacements**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
-Map keywords to links and PrettyLinks automatically turns them into your branded links across your site's content.
-
-* [**Advanced Redirect Types**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
-Cloaked, JavaScript, Meta-Refresh, Tracking Pixel, and branded Splash Page redirects on top of the standard 301/302/307.
+* [**AI Tools for Every Pro Feature**](https://prettylinks.com/docs/connect-ai-assistants/?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=ai)
+Ask your AI assistant to set up targeting, split tests, expiring links and conversion reports, break down your clicks, sort categories and check for broken links.
 
 * [**Geographic, Device & Time Targeting**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
 Send visitors to different destinations based on country, device, browser, OS, day, or hour.
@@ -82,53 +126,59 @@ Send visitors to different destinations based on country, device, browser, OS, d
 * [**Link Rotation & A/B Split Testing**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
 Distribute traffic across multiple destinations by weight or round-robin, and split-test which one converts.
 
-* [**Expiring Links**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
-Set an expiry date or click limit and choose where expired traffic goes.
-
-* [**Categories & Tags**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
-Organize and filter a large link library with full taxonomy-style grouping.
-
-* [**Auto-Create Links for Posts & Pages**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
-A pretty link is created automatically every time you publish.
-
-* [**Link Health Monitoring**](https://prettylinks.com/blog/repair-broken-links?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
-Scheduled scans flag broken destinations, with email digests so you can fix them fast.
+* [**Advanced Reports & Conversions**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
+Rich click-history breakdowns, KPI cards, charts, and a conversion-tracking pixel for your thank-you pages.
 
 * [**QR Codes**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
 Auto-generate a downloadable QR code for every link, with an optional inner logo.
 
+* [**Expiring Links**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
+Set an expiry date or click limit and choose where expired traffic goes.
+
+* [**Link Health Monitoring**](https://prettylinks.com/blog/repair-broken-links?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
+Scheduled scans flag broken destinations, with email digests so you can fix them fast.
+
+* [**Auto-Create Links for Posts & Pages**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
+A pretty link is created automatically every time you publish.
+
+* [**Categories**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
+Organize and filter a large link library by category.
+
+* [**Keyword & URL Replacements**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
+Map keywords to links and Pretty Links automatically turns them into your branded links across your site's content.
+
+* [**Advanced Redirect Types**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
+Cloaked, JavaScript, Meta-Refresh, and Tracking Pixel redirects on top of the standard 301/302, plus branded Splash Page redirects with the Splash Pages add-on.
+
 * [**Pretty Bar Branding**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
 Frame third-party destinations in a branded top, bottom, or floating bar with your CTA.
 
-* [**Advanced Reports & Conversions**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
-Rich click-history breakdowns, KPI cards, charts, and a conversion-tracking pixel for your thank-you pages.
-
 * [**Redirect Turbo Mode**](https://prettylinks.com/features?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro_features)
-Answer link requests before the rest of WordPress loads — built for high-traffic affiliate sites.
+Handles link clicks before the rest of WordPress loads, for busy, high-traffic sites.
 
 ## Pro Add-ons 🧩
 
-Pro plans come with a handful of optional add-ons. Install the ones you need, skip the ones you don't:
+Pro plans come with a handful of optional add-ons. Install the ones you need, skip the ones you don't. All of them except User Links plug into the AI tools too:
 
 * **Link in Bio** — Build customizable "link in bio" landing pages for Instagram, TikTok, and other social profiles, hosted on your own domain.
-* **Product Displays** — Drop styled, responsive product cards into any post or page to showcase affiliate products.
-* **Splash Pages** — Show a branded interstitial (with optional CTAs) before forwarding visitors, with a per-link conversion funnel report.
 * **UTMs** — Build and append Google Analytics UTM parameters from a dedicated tab on the link editor.
+* **Product Displays** — Drop styled, responsive product cards into any post or page to showcase products you sell or recommend.
+* **Splash Pages** — Show a branded interstitial (with optional CTAs) before forwarding visitors, with a per-link Splash Report.
 * **User Links** — A front-end dashboard letting logged-in visitors create and manage their own pretty links.
-* **Developer Tools** — API tokens and webhooks for integrating PrettyLinks with external systems.
+* **Developer Tools** — API tokens and webhooks for integrating Pretty Links with external systems.
 
 [See Why Upgrade](https://prettylinks.com/why-upgrade?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro "Why Upgrade") | [Pricing](https://prettylinks.com/pricing/plans?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=pro "Pricing")
 
 ## Integrations ⚡
 
-* [MonsterInsights](https://prettylinks.com/docs/integrating-pretty-links-with-monsterinsights?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=kb) — Surface PrettyLinks click data inside the MonsterInsights dashboard.
+* [MonsterInsights](https://prettylinks.com/docs/integrating-pretty-links-with-monsterinsights?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=kb) — Surface Pretty Links click data inside the MonsterInsights dashboard.
 * [CookieYes](https://prettylinks.com/docs?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=kb) — Automatic cookie consent compliance for click tracking.
-* [Easy Affiliate](https://easyaffiliate.com/) — Use PrettyLinks as the affiliate link layer in your Easy Affiliate program.
+* [Easy Affiliate](https://easyaffiliate.com/) — Use Pretty Links as the affiliate link layer in your Easy Affiliate program.
 * Gutenberg & Classic Editor — Native block + toolbar buttons for inserting links inline.
 
 ## What's Next 🤩
 
-Enjoying PrettyLinks? Check out our other plugins:
+Enjoying Pretty Links? Check out our other plugins:
 
 * [MemberPress](https://memberpress.com/) — Full-featured membership and course platform for WordPress with Stripe, PayPal, and Authorize.net support.
 * [Easy Affiliate](https://easyaffiliate.com/) — Run your own self-hosted affiliate program and grow your traffic with referral marketing.
@@ -139,42 +189,71 @@ Enjoying PrettyLinks? Check out our other plugins:
 1. Upload `pretty-link.zip` to `/wp-content/plugins/` (or install via Plugins → Add New).
 2. Activate the plugin through the **Plugins** menu in WordPress.
 3. Make sure your permalink settings (Settings → Permalinks) are set to anything other than "Plain". Custom permalinks like `/%year%/%month%/%postname%/` work great.
-4. Open **PrettyLinks** in the admin menu and follow the onboarding wizard to create your first link.
+4. Open **Pretty Links** in the admin menu and follow the onboarding wizard to create your first link.
 
 == Frequently Asked Questions ==
 
-= Who will find PrettyLinks useful? =
-Affiliate marketers, bloggers, podcasters, course creators, social media managers, e-commerce merchants, and anyone else who needs to brand, organize, and track outbound links.
+= Who will find Pretty Links useful? =
+Creators, newsletter writers, podcasters, marketers, small businesses, agencies, people selling their own products, and affiliate publishers. Basically anyone who shares links and wants them on their own domain, with real click stats.
 
-= Can I use PrettyLinks with any WordPress theme? =
-Yes. PrettyLinks operates primarily in the WordPress admin and the front-end pieces are theme-agnostic.
+= Can I use Pretty Links for brand deals, Link in Bio, my newsletter, or selling products? =
+Yes. For **brand deals**, give each sponsor their own branded link and share the click numbers with them. **Link in Bio** pages (Pro add-on) give your social profiles one branded home for all your links. For newsletters, short branded links plus **UTM tags** (Pro add-on) and click stats show exactly what readers click. To sell, **PrettyPay™** turns a link into a Stripe checkout, free in Pretty Links.
+
+= Can I use Pretty Links with any WordPress theme? =
+Yes. Pretty Links operates primarily in the WordPress admin and the front-end pieces are theme-agnostic.
 
 = How do I get started? =
 The in-plugin onboarding wizard walks you through the basics. For deeper docs, see our [Getting Started page](https://prettylinks.com/doc-categories/getting-started/).
 
-= Is upgrading from 3.x to 4.0 safe? =
-Yes. 4.0 is a drop-in upgrade — all of your existing links, clicks, and settings keep working with no migration step. As with any major update, back up your site first.
-
-= What add-ons are available for PrettyLinks Pro? =
+= What add-ons are available for Pretty Links Pro? =
 Pro includes six add-ons: **Link in Bio**, **Developer Tools**, **Product Displays**, **Splash Pages**, **UTMs**, and **User Links**. Link in Bio and Developer Tools are available on Marketer and above; the rest are on Executive. See the [add-ons page](https://prettylinks.com/add-ons/?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=faq) for details.
 
-= Is PrettyLinks translatable? =
-Yes. PrettyLinks is fully translation-ready — see our [translation guide](https://prettylinks.com/docs/translating-pretty-link-pro/) for instructions.
+= Can I manage Pretty Links with AI? =
+Yes. Pretty Links works with AI assistants that support the Model Context Protocol (MCP), such as Claude Desktop, Claude Code, OpenAI Codex, Cursor and VS Code. It uses the free official WordPress MCP Adapter plugin, which you can install from **Pretty Links → Options → AI (MCP)**. It needs WordPress 6.9 or newer. [See the setup guide](https://prettylinks.com/docs/connect-ai-assistants/?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=ai).
 
-= What's the difference between 301, 302, and 307 redirects? =
-**301 (Permanent)** tells search engines the URL has permanently moved — link equity is passed to the destination. **302** and **307 (Temporary)** signal a temporary redirect, so search engines keep indexing the original URL. Pro adds Cloaked, JavaScript, Meta-Refresh, Tracking Pixel, and Splash Page redirect types on top of these.
+= Is it safe to let an AI assistant manage my links? =
+Yes, you stay in charge. It starts in read-only mode, so it can look things up and run reports but can't change anything until you turn that off. You can switch whole areas on or off (like "Create & edit links"), it can never do more than the WordPress user it signs in as, and an activity log shows everything it did over the last 90 days.
+
+= Does the AI feature cost extra? =
+No. The AI tools are free in Pretty Links, and Pro adds more. You'll need your own AI app (like Claude, Codex or Cursor), which may have its own pricing.
+
+= Does it work with ChatGPT or Claude in the browser? =
+Not yet. The web versions of ChatGPT and Claude need a kind of sign-in that WordPress doesn't offer on its own. Desktop and developer apps like Claude Desktop, Claude Code, OpenAI Codex, Cursor and VS Code work today.
+
+= Is Pretty Links translatable? =
+Yes. Pretty Links is ready to translate. See our [translation guide](https://prettylinks.com/docs/translating-pretty-link-pro/) for instructions.
+
+= Is upgrading from 3.x to 4.0 safe? =
+Yes. Your existing links, clicks and settings all keep working, with nothing to migrate. As with any big update, back up your site first.
+
+= What's the difference between 301 and 302 redirects? =
+**301 (Permanent)** tells search engines the link has moved for good, so its SEO value passes to the destination. **302 (Temporary)** signals a temporary redirect, so search engines keep indexing the original URL. Pro adds Cloaked, JavaScript, Meta-Refresh, and Tracking Pixel redirect types on top of these, and the Splash Pages add-on adds branded Splash Page redirects.
 
 = Are there any fees for using PrettyPay™? =
-Stripe's standard processing fees always apply. PrettyLinks adds no extra fee for Pro users. Free users have a small 3% per-transaction PrettyLinks fee added on top of Stripe's fees.
+Stripe's standard processing fees always apply. Pretty Links adds no extra fee for Pro users. Free users have a small 3% per-transaction Pretty Links fee added on top of Stripe's fees.
 
 == Screenshots ==
 
-1. The PrettyLinks admin dashboard
-2. Adding a Pretty Link
-3. Click tracking and reports
-4. Settings page
+1. Your dashboard: clicks, visitors and your top links at a glance.
+2. All your links in one place, including brand deals and affiliate links, with click counts for each.
+3. Create a short, branded link in seconds.
+4. Control click tracking, privacy and bot filtering, so your stats stay honest and your visitors' data stays protected.
+5. Ask Claude for your top links or a new brand-deal link, and it's done right on your site.
+6. Already connected? You're set. It's read-only until you say otherwise, and the activity log shows everything your assistant did.
+7. Every click, with where it came from.
+8. Import links from a spreadsheet and export everything to CSV. Your data is never locked in.
 
 == Changelog ==
+
+= 4.0.19 =
+* Security: fixed a CSRF issue on the Links page. Thanks to Santh for responsibly disclosing via Patchstack.
+* New: AI (MCP) abilities let AI assistants manage your links, with a new AI (MCP) options tab.
+* Pretty Links now requires PHP 8.1 or newer.
+* Fixed clicks not being recorded when the referrer, user agent or URL was very long.
+* Fixed the license revoked notice staying after the license was active again.
+* Fixed license activation for sites moved from v3 or using a www domain.
+* The "View details" link now shows the WordPress.org plugin listing.
+* Removed "Lite" branding from the free version and made the locked menu labels translatable.
 
 = 4.0.18 =
 * The Broken links view now always shows while Link Health is on, with a count of broken links.
@@ -245,7 +324,7 @@ Stripe's standard processing fees always apply. PrettyLinks adds no extra fee fo
 * Pro: Added a new `prli_targeting_countries` filter for developers, bringing back the ability to add custom aggregate regions (for example an "EU" option) to the geo-targeting country picker, matching 3.x's `plp_search_countries_list`.
 
 = 4.0.10 =
-* Fixed a fatal error ("Class PrettyLinks\Bootstrap not found") when WordPress is loaded outside the site root — for example MemberPress protected downloads (`lock.php`) or membership PayPal IPN callbacks — by anchoring the plugin entry-file includes to the plugin directory again, matching 3.x.
+* Fixed a fatal error ("Class Pretty Links\Bootstrap not found") when WordPress is loaded outside the site root — for example MemberPress protected downloads (`lock.php`) or membership PayPal IPN callbacks — by anchoring the plugin entry-file includes to the plugin directory again, matching 3.x.
 * Fixed pretty links whose slug contains a space returning a 404 after upgrading from 3.x — those links resolve again. New slugs still convert spaces to dashes; sites that already used spaces get an option under Pretty Links → Options → Links to keep them.
 * Pro: Fixed link categories, tags, and groups still showing blank after upgrading from 3.x on sites whose database used a different text collation — a collation mismatch was silently stopping the 4.0.9 repair from writing the assignments. The repair is now collation-safe and re-runs automatically on the next load, restoring categories, tags, and groups (and their link counts) with no manual re-tagging.
 * Pro: Fixed pretty links returning a 404 when your Alternate Domain includes a path (for example `https://example.com/klik/`) — links served under that path now resolve again, matching 3.x. Nothing stored is changed.

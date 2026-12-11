@@ -15,10 +15,6 @@ final class ProductDisplaysLocked extends AddonMenuLocked
     public const SLUG          = 'pretty-link-product-displays';
     public const PLUGIN_FILE   = 'pretty-link-product-displays/pretty-link-product-displays.php';
     protected const FEATURE_ID = 'addon-product-displays';
-    // Sidebar entry — shortened to "Products" so the wp-admin sidebar
-    // doesn't wrap with the (PRO) badge appended; the page title (below)
-    // keeps the formal "Product Displays" name.
-    protected const MENU_LABEL    = 'Products';
     protected const MENU_POSITION = 75;
 
     /**
@@ -29,5 +25,16 @@ final class ProductDisplaysLocked extends AddonMenuLocked
     protected static function pageTitle(): string
     {
         return __('Product Displays', 'pretty-link');
+    }
+
+    /**
+     * Sidebar entry, shortened to "Products" so the wp-admin sidebar doesn't
+     * wrap with the badge appended; the page title keeps the formal name.
+     *
+     * @return string The translated "Products" label.
+     */
+    protected static function menuLabel(): string
+    {
+        return _x('Products', 'admin menu label for Product Displays', 'pretty-link');
     }
 }

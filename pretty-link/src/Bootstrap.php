@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PrettyLinks;
 
+use PrettyLinks\Abilities\Announcement as AbilitiesAnnouncement;
+use PrettyLinks\Abilities\LiteSettings;
+use PrettyLinks\Abilities\Registrar as AbilitiesRegistrar;
 use PrettyLinks\Admin\AdminBar;
 use PrettyLinks\Admin\Assets as AdminAssets;
 use PrettyLinks\Admin\Dashboard as AdminDashboard;
@@ -483,6 +486,15 @@ class Bootstrap extends BaseBootstrap
             new Hook(Hook::TYPE_ACTION, 'resque_run_jobs', [GeoBackfillJob::class, 'maybeQueueDrain'], 5),
             new Hook(Hook::TYPE_ACTION, 'resque_run_jobs', [HostBackfillJob::class, 'maybeQueueDrain'], 5),
             new Hook(Hook::TYPE_ACTION, 'rest_api_init', [$container->get(RestRouter::class), 'register']),
+            // AI agent abilities (WordPress Abilities API). These hooks only
+            // fire on WordPress 6.9+, so older sites never register them. The
+            // MCP Adapter plugin, when installed, exposes them over MCP.
+            new Hook(Hook::TYPE_ACTION, 'wp_abilities_api_categories_init', [AbilitiesRegistrar::class, 'registerCategory']),
+            new Hook(Hook::TYPE_ACTION, 'wp_abilities_api_init', [AbilitiesRegistrar::class, 'registerAbilities']),
+            // Late, so extensions' own arg changes are in place first.
+            new Hook(Hook::TYPE_FILTER, 'wp_register_ability_args', [AbilitiesRegistrar::class, 'applySettings'], 100, 2),
+            // Lite's settings first, so they list before Pro's and add-ons'.
+            new Hook(Hook::TYPE_ACTION, 'prli_register_settings', [LiteSettings::class, 'register'], 0),
             // Hosts and caching plugins that cache `/wp-json/` will serve the
             // React admin stale or empty payloads. Opt our namespace out of
             // every cache we can reach from PHP.
@@ -570,8 +582,13 @@ class Bootstrap extends BaseBootstrap
             new Hook(Hook::TYPE_ACTION, 'prli_notice_dismissed', [OnboardingWizard::class, 'onNoticeDismissed']),
             new Hook(Hook::TYPE_ACTION, 'init', [OnboardingWizard::class, 'registerShareASaleFilter']),
             new Hook(Hook::TYPE_ACTION, 'admin_init', [WhatsNew::class, 'maybeRegister']),
+            new Hook(Hook::TYPE_ACTION, 'admin_init', [AbilitiesAnnouncement::class, 'maybeRegister']),
             new Hook(Hook::TYPE_ACTION, 'admin_init', [$container->get(LicenseManager::class), 'migrateLegacyLicenseInfo'], 5),
+            new Hook(Hook::TYPE_ACTION, 'prli_license_activated', [$container->get(LicenseManager::class), 'clearRevokedNotice']),
             new Hook(Hook::TYPE_ACTION, 'admin_init', [$container->get(LicenseManager::class), 'maybeCheck']),
+            // Settle which domain the license is registered under before GL's
+            // twice-daily status check (priority 10) asks the server (#1030).
+            new Hook(Hook::TYPE_ACTION, 'pretty-link_check_license_activation_status_event', [$container->get(LicenseManager::class), 'maybeAdoptActivationDomain'], 5),
             // Refill GL's `pretty-link_activation` transient when its 24h cache
             // has lapsed. (Not `prli_license_info` — nothing writes that key any
             // more; it is read once by migrateLegacyLicenseInfo() and otherwise

@@ -168,8 +168,8 @@ class AddonInformation
             'name'          => (string) ($product->name ?? ''),
             'slug'          => $slug,
             'version'       => isset($product->version->number) ? (string) $product->version->number : '',
-            'author'        => '<a href="https://prettylinks.com">Pretty Links</a>',
-            'homepage'      => 'https://prettylinks.com',
+            'author'        => '<a href="' . esc_url(\PrettyLinks\Admin\Upsell\ProUpsell::tagSalesUrl('https://prettylinks.com/', 'plugin-details')) . '">Pretty Links</a>',
+            'homepage'      => \PrettyLinks\Admin\Upsell\ProUpsell::tagSalesUrl('https://prettylinks.com/', 'plugin-details'),
             'download_link' => $downloadUrl,
             'sections'      => [
                 'description' => isset($product->description) ? wp_kses_post((string) $product->description) : '',

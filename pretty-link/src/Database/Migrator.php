@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PrettyLinks\Database;
 
+use PrettyLinks\Abilities\ActivityLog;
 use PrettyLinks\Options\Store;
 use PrettyLinks\Repositories\Links;
 use wpdb;
@@ -209,6 +210,7 @@ class Migrator
             'install_core_tables'         => [$this, 'installCoreTables'],
             'install_link_terms'          => [$this, 'installLinkTermsTable'],
             'install_geo_tables'          => [$this, 'installGeoTables'],
+            'install_mcp_log'             => [$this, 'installMcpLogTable'],
             // Fresh key so installs that already recorded install_core_tables get
             // one verifying pass. Those are exactly the sites this PR is about:
             // the old last_error check could mark that step complete with a table
@@ -648,6 +650,34 @@ class Migrator
             'prli_geo_cache'   => $sqlGeoCache,
             'prli_geo_pending' => $sqlGeoPending,
         ]);
+    }
+
+    /**
+     * Log of what AI assistants did through the Pretty Links abilities, shown
+     * on the AI (MCP) options tab. 4.0-only and additive, so it gets its own
+     * step. Rows older than {@see ActivityLog::RETENTION_DAYS} are pruned.
+     */
+    private function installMcpLogTable(): void
+    {
+        $charset = self::charsetCollate($this->db);
+
+        $sql = "CREATE TABLE {$this->db->prefix}prli_mcp_log (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            created_at DATETIME NOT NULL,
+            user_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+            client VARCHAR(100) NOT NULL DEFAULT '',
+            ability VARCHAR(100) NOT NULL,
+            readonly TINYINT(1) NOT NULL DEFAULT 0,
+            outcome VARCHAR(10) NOT NULL,
+            summary VARCHAR(255) NOT NULL DEFAULT '',
+            details TEXT NULL,
+            PRIMARY KEY  (id),
+            KEY created_at (created_at),
+            KEY readonly_created (readonly, created_at)
+        ) {$charset};";
+        dbDelta($sql);
+
+        self::assertTablesExist($this->db, ['prli_mcp_log' => $sql]);
     }
 
     /**

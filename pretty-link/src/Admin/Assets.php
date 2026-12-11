@@ -354,8 +354,8 @@ class Assets
                 'name'       => 'Pretty Links',
                 'logo'       => esc_url_raw($baseUrl . 'assets/images/logo-horizontal.svg'),
                 'logoWhite'  => esc_url_raw($baseUrl . 'assets/images/logo-horizontal-white.svg'),
-                'supportUrl' => 'https://prettylinks.com/support/',
-                'docsUrl'    => 'https://prettylinks.com/docs/',
+                'supportUrl' => ProUpsell::tagSalesUrl('https://prettylinks.com/support/', 'top-bar'),
+                'docsUrl'    => ProUpsell::tagSalesUrl('https://prettylinks.com/docs/', 'top-bar'),
             ],
             'prefill'                  => self::pagePrefill($bundle),
             // Options page only — Tools section's CookieYes integration card
@@ -443,7 +443,7 @@ class Assets
      *
      * @return list<array{value: string, label: string}>
      */
-    private static function redirectTypes(): array
+    public static function redirectTypes(): array
     {
         $defaults = [
             [
@@ -465,7 +465,7 @@ class Assets
      * because `prli_redirect_types` seeds them as real selectable entries
      * — we'd double up otherwise.
      *
-     * @return list<array{value: string, label: string, featureId: string}>
+     * @return list<array{value: string, label: string}>
      */
     private static function lockedRedirectTypes(): array
     {
@@ -474,29 +474,24 @@ class Assets
         }
         return [
             [
-                'value'     => 'cloak',
-                'label'     => __('Cloaked redirect', 'pretty-link'),
-                'featureId' => 'redirect-cloak',
+                'value' => 'cloak',
+                'label' => __('Cloaked redirect', 'pretty-link'),
             ],
             [
-                'value'     => 'metarefresh',
-                'label'     => __('Meta Refresh redirect', 'pretty-link'),
-                'featureId' => 'redirect-metarefresh',
+                'value' => 'metarefresh',
+                'label' => __('Meta Refresh redirect', 'pretty-link'),
             ],
             [
-                'value'     => 'javascript',
-                'label'     => __('JavaScript redirect', 'pretty-link'),
-                'featureId' => 'redirect-javascript',
+                'value' => 'javascript',
+                'label' => __('JavaScript redirect', 'pretty-link'),
             ],
             [
-                'value'     => 'pixel',
-                'label'     => __('Pixel redirect', 'pretty-link'),
-                'featureId' => 'redirect-pixel',
+                'value' => 'pixel',
+                'label' => __('Pixel redirect', 'pretty-link'),
             ],
             [
-                'value'     => 'prettybar',
-                'label'     => __('Pretty Bar redirect', 'pretty-link'),
-                'featureId' => 'redirect-prettybar',
+                'value' => 'prettybar',
+                'label' => __('Pretty Bar redirect', 'pretty-link'),
             ],
         ];
     }

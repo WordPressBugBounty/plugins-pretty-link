@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PrettyLinks\Redirect;
 
 use PrettyLinks\Helpers\LinkUrl;
+use PrettyLinks\Licensing\EditionMismatch;
 use PrettyLinks\Options\Store as OptionsStore;
 use wpdb;
 
@@ -596,21 +597,22 @@ class Engine
         header('Pragma: no-cache', true);
         header('Expires: 0', true);
         // V3 parity: signature header with edition + version. Format
-        // mirrors v3's `{$prli_edition} <version> http://prettylink.com`
-        // where edition is the title-cased PRLI_EDITION slug
-        // (e.g. `pretty-link-lite` → `Pretty Link Lite`). Version is
-        // parsed from the plugin file's `Version:` header at request
-        // time so bumping the version in pretty-link.php is the single
-        // source of truth — no separate PRLI_VERSION constant to drift.
+        // mirrors v3's `{$prli_edition} <version> <site>` where edition is
+        // the humanized PRLI_EDITION slug (e.g. `pretty-link-pro-developer`
+        // → `Pretty Links Pro Developer`, `pretty-link-lite` → `Pretty
+        // Links`). Version is parsed from the plugin file's `Version:`
+        // header at request time so bumping the version in pretty-link.php
+        // is the single source of truth — no separate PRLI_VERSION
+        // constant to drift.
         $edition      = defined('PRLI_EDITION') ? (string) PRLI_EDITION : 'pretty-link-lite';
-        $editionLabel = ucwords(str_replace('-', ' ', $edition));
+        $editionLabel = EditionMismatch::humanize($edition);
         $headers      = function_exists('get_file_data') && defined('PRLI_FILE')
             ? get_file_data(PRLI_FILE, ['Version' => 'Version'])
             : [];
         $version      = (string) ($headers['Version'] ?? '');
         header(
             'X-Redirect-Powered-By: ' . $editionLabel . ' ' . $version
-                . ' http://prettylink.com',
+                . ' https://prettylinks.com',
             true
         );
 

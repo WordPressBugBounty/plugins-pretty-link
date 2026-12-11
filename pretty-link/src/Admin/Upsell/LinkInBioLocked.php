@@ -15,7 +15,6 @@ final class LinkInBioLocked extends AddonMenuLocked
     public const SLUG             = 'pretty-link-link-in-bio';
     public const PLUGIN_FILE      = 'pretty-link-link-in-bio/pretty-link-link-in-bio.php';
     protected const FEATURE_ID    = 'addon-link-in-bio';
-    protected const MENU_LABEL    = 'Link in Bio';
     protected const MENU_POSITION = 70;
 
     /**
@@ -24,6 +23,16 @@ final class LinkInBioLocked extends AddonMenuLocked
      * @return string The translated "Link in Bio" label.
      */
     protected static function pageTitle(): string
+    {
+        return __('Link in Bio', 'pretty-link');
+    }
+
+    /**
+     * Sidebar entry.
+     *
+     * @return string The translated "Link in Bio" label.
+     */
+    protected static function menuLabel(): string
     {
         return __('Link in Bio', 'pretty-link');
     }

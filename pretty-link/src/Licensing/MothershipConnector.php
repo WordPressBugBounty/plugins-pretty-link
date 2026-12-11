@@ -42,11 +42,25 @@ class MothershipConnector extends AbstractPluginConnection
     protected string $pluginPrefix = 'prli_';
 
     /**
+     * The activation domain this site's license is registered under, once
+     * {@see LicenseManager::maybeAdoptActivationDomain()} has asked the
+     * server. Only honoured when it is this site's 4.0.x domain.
+     */
+    public const OPTION_ACTIVATION_DOMAIN = 'prli_activation_domain';
+
+    /**
      * A key that stands in for the stored one for the duration of one call.
      *
      * @var string|null
      */
     private static $licenseKeyOverride = null;
+
+    /**
+     * A domain that stands in for the resolved one for the duration of one call.
+     *
+     * @var string|null
+     */
+    private static $domainOverride = null;
 
     /**
      * Sets the per-edition product ID and the plugin file used for updates.
@@ -67,13 +81,15 @@ class MothershipConnector extends AbstractPluginConnection
     }
 
     /**
-     * Account URL surfaced by GL admin notices (e.g. license-revoked notices).
+     * Account URL surfaced by GL admin notices (e.g. license-revoked notices)
+     * and the Add-ons page's upgrade button, so it's tagged with a neutral
+     * `account` campaign rather than either placement.
      *
      * @return string The account dashboard URL.
      */
     public function getAccountUrl(): string
     {
-        return 'https://prettylinks.com/account/';
+        return \PrettyLinks\Admin\Upsell\ProUpsell::tagSalesUrl('https://prettylinks.com/account/', 'account');
     }
 
     /**
@@ -93,18 +109,50 @@ class MothershipConnector extends AbstractPluginConnection
     }
 
     /**
-     * Canonical activation domain. Mirrors the v3.x `PrliUtils::site_domain()`
-     * shape (siteurl host plus any subdirectory path) so subdirectory installs
-     * activate under a stable, unique domain.
+     * Activation domain. The v3 shape ({@see self::canonicalDomain()}), unless
+     * the server confirmed this site is registered under its 4.0.x shape
+     * ({@see self::legacyDomain()}). The stored value is compared against the
+     * live one, so a copy of the site on another domain never borrows it.
      *
      * @return string The activation domain.
      */
     public function resolveDomain(): string
     {
-        $url   = (string) get_option('siteurl');
-        $parts = wp_parse_url($url);
+        if (self::$domainOverride !== null) {
+            return self::$domainOverride;
+        }
+        $legacy = $this->legacyDomain();
+        if ($legacy !== '' && get_option(self::OPTION_ACTIVATION_DOMAIN) === $legacy) {
+            return $legacy;
+        }
+        return $this->canonicalDomain();
+    }
+
+    /**
+     * Same as v3.x `PrliUtils::site_domain()` (and MemberCore's
+     * `MecoUtils::site_domain()`): the `home` URL without its scheme or a
+     * leading `www.`, keeping any subdirectory path. v3 sites activated under
+     * this domain, and the license server matches it exactly.
+     *
+     * @return string
+     */
+    public function canonicalDomain(): string
+    {
+        return (string) preg_replace('#^https?://(www\.)?([^\?\/]*)#', '$2', (string) get_option('home'));
+    }
+
+    /**
+     * The domain 4.0.x activated under: the `siteurl` host as-is (keeping
+     * `www.`) plus any subdirectory path. Sites first activated on 4.0.x
+     * are registered under this.
+     *
+     * @return string
+     */
+    public function legacyDomain(): string
+    {
+        $parts = wp_parse_url((string) get_option('siteurl'));
         if (!is_array($parts) || empty($parts['host'])) {
-            return (string) wp_parse_url(home_url(), PHP_URL_HOST);
+            return '';
         }
         $host = (string) $parts['host'];
         if (!empty($parts['path'])) {
@@ -164,6 +212,30 @@ class MothershipConnector extends AbstractPluginConnection
             return $work();
         } finally {
             self::$licenseKeyOverride = $previous;
+        }
+    }
+
+    /**
+     * Runs $work with requests signed as $domain instead of the resolved
+     * activation domain. The licenses server authenticates the domain in the
+     * Basic auth header and answers 401 when the key has no enabled
+     * activation there, whatever domain the path asks about. So asking whether
+     * the key is registered on a domain only works when the request is signed
+     * as that domain.
+     *
+     * @param  string   $domain The domain to sign with.
+     * @param  callable $work   The work to run.
+     * @return mixed The callable's return value.
+     */
+    public static function withDomain(string $domain, callable $work)
+    {
+        $previous             = self::$domainOverride;
+        self::$domainOverride = $domain;
+
+        try {
+            return $work();
+        } finally {
+            self::$domainOverride = $previous;
         }
     }
 

@@ -4,7 +4,7 @@
     'name' => 'caseproof/pretty-link',
     'pretty_version' => 'dev-develop',
     'version' => 'dev-develop',
-    'reference' => '38a4005e383a221586efb363b297f3e514ac9430',
+    'reference' => 'dd384bdba8be994d9e47656a85b679f7ce28a6bb',
     'type' => 'wordpress-plugin',
     'install_path' => __DIR__ . '/../',
     'aliases' => 

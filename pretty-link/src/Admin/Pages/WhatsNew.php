@@ -156,8 +156,8 @@ class WhatsNew
             ],
             [
                 'icon'  => 'autolink',
-                'title' => __('Automatic affiliate linking', 'pretty-link'),
-                'body'  => __('Turn keywords into links automatically across posts, pages, custom post types, WooCommerce, and more. Pretty Links can also rewrite existing URLs and create new links from patterns in your content, so your published writing earns without manual edits.', 'pretty-link'),
+                'title' => __('Automatic keyword linking', 'pretty-link'),
+                'body'  => __('Turn keywords into links automatically across posts, pages, custom post types, WooCommerce, and more. Pretty Links can also rewrite existing URLs and create new links from patterns in your content, so your published writing keeps working without manual edits.', 'pretty-link'),
             ],
             [
                 'icon'  => 'health',
@@ -177,12 +177,12 @@ class WhatsNew
             [
                 'icon'  => 'cloak',
                 'title' => __('Cloaked & referrer-wiping redirects', 'pretty-link'),
-                'body'  => __('Go beyond 301/302/307 with cloak, JavaScript, and Pretty Bar redirects. Meta Refresh even clears the Referer header, so merchants can\'t see where your affiliate clicks came from and your traffic sources stay private.', 'pretty-link'),
+                'body'  => __('Go beyond 301/302 with cloak, JavaScript, and Pretty Bar redirects. Meta Refresh even clears the Referer header, so destinations can\'t see where your clicks came from and your traffic sources stay private.', 'pretty-link'),
             ],
             [
                 'icon'  => 'kernel',
                 'title' => __('Redirect turbo mode', 'pretty-link'),
-                'body'  => __('Pro installs a small must-use plugin that answers pretty-link requests before the rest of WordPress loads, skipping your theme, plugins, and page builder. Built for high-traffic affiliate sites.', 'pretty-link'),
+                'body'  => __('Pro installs a small must-use plugin that answers pretty-link requests before the rest of WordPress loads, skipping your theme, plugins, and page builder. Built for high-traffic sites.', 'pretty-link'),
             ],
             [
                 'icon'  => 'reports',
@@ -232,7 +232,7 @@ class WhatsNew
                 'body'  => sprintf(
                     // Translators: %1$s: opening MemberPress link anchor, %2$s: closing anchor.
                     __('Add a self-service link manager to a front-end page so logged-in users can create and manage their own short links without ever seeing wp-admin. Pair it with %1$sMemberPress%2$s to charge for access and run your own branded link-shortening service.', 'pretty-link'),
-                    '<a href="https://memberpress.com/?utm_source=prli&utm_medium=whats-new&utm_campaign=user-links" target="_blank" rel="noopener noreferrer">',
+                    '<a href="' . esc_url(ProUpsell::tagSalesUrl('https://memberpress.com/', 'whats-new', 'user-links')) . '" target="_blank" rel="noopener noreferrer">',
                     '</a>'
                 ),
             ],
@@ -278,7 +278,7 @@ class WhatsNew
                     <?php esc_html_e('Unlock even more with Pro', 'pretty-link'); ?>
                 </h2>
                 <p class="prli-whats-new-section-lede">
-                    <?php esc_html_e('Pro builds on the same foundation with extra tools for affiliate marketers and content creators.', 'pretty-link'); ?>
+                    <?php esc_html_e('Pro builds on the same foundation with extra tools for creators, newsletters, sellers and affiliates.', 'pretty-link'); ?>
                 </p>
                 <div class="prli-whats-new-grid">
                     <?php foreach ($proCards as $card) : ?>

@@ -82,16 +82,21 @@ class EditionMismatch
 
     /**
      * Convert a slug like "pretty-link-pro-developer" into a display string
-     * like "Pretty Link Pro Developer". Used for the installed-edition label
-     * (no mothership name for it) and as a fallback when the mothership
-     * response lacks `product_name`.
+     * like "Pretty Links Pro Developer". The free edition's slug reads as
+     * plain "Pretty Links". Used for the installed-edition label (no
+     * mothership name for it), as a fallback when the mothership response
+     * lacks `product_name`, and for the `X-Redirect-Powered-By` header.
      *
      * @param  string $slug The edition slug to humanize, e.g. "pretty-link-pro-developer".
-     * @return string The humanized display string, e.g. "Pretty Link Pro Developer".
+     * @return string The humanized display string, e.g. "Pretty Links Pro Developer".
      */
-    private static function humanize(string $slug): string
+    public static function humanize(string $slug): string
     {
-        return ucwords(str_replace('-', ' ', $slug));
+        if ($slug === 'pretty-link-lite') {
+            return 'Pretty Links';
+        }
+
+        return (string) preg_replace('/^Pretty Link\b/', 'Pretty Links', ucwords(str_replace('-', ' ', $slug)));
     }
 
     public const NOTICE_ID = 'prli_edition_mismatch';

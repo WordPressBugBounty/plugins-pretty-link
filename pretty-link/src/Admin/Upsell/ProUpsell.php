@@ -14,10 +14,9 @@ use PrettyLinks\Licensing\ProState;
  * One source of truth for:
  *  - whether an upgrade CTA should render right now (license/edition check)
  *  - the canonical pricing URL (with UTM tags per placement)
- *  - the catalog of Pro-only features (redirect types, link-form tabs,
- *    option sections, tools) that Lite surfaces as locked teasers
- *  - the catalog of paid add-ons (Developer Tools, Link in Bio, Product
- *    Displays) that Lite can promote in onboarding
+ *  - the catalog of Pro-only features (link-form tabs, option sections,
+ *    tools, add-ons) that Lite surfaces as locked teasers
+ *  - the paid add-ons (from PlanCatalog) that Lite promotes in onboarding
  *  - bootstrap payload shape consumed by the React shell's <ProLock /> /
  *    <ProLockedCard /> components
  *
@@ -142,41 +141,17 @@ class ProUpsell
     public static function features(): array
     {
         return [
-            'redirect-cloak'          => [
-                'label'   => __('Cloaked redirect', 'pretty-link'),
-                'summary' => __('Your domain stays in the address bar instead of the raw affiliate URL, so the link reads as yours. Destinations that refuse framing fall back to a normal redirect.', 'pretty-link'),
-            ],
-            'redirect-metarefresh'    => [
-                'label'   => __('Meta Refresh redirect', 'pretty-link'),
-                'summary' => __('Merchants stop seeing which of your pages sent the click. Keep your best-converting placements to yourself instead of handing rivals a map of what works.', 'pretty-link'),
-            ],
-            'redirect-javascript'     => [
-                'label'   => __('JavaScript redirect', 'pretty-link'),
-                'summary' => __('Hands the visitor off from the browser rather than the server, with an optional per-link delay so your page can do its work before they move on.', 'pretty-link'),
-            ],
-            'redirect-pixel'          => [
-                'label'   => __('Pixel redirect', 'pretty-link'),
-                'summary' => __('A link with no destination. Embed it in an email or a page and every load is recorded as a click, so opens and views land in the same reports as everything else.', 'pretty-link'),
-            ],
-            'redirect-prettybar'      => [
-                'label'   => __('Pretty Bar redirect', 'pretty-link'),
-                'summary' => __('Stay on screen after the click. Your logo, message and share buttons ride above the destination, turning a click you used to lose into another touch — with a normal redirect as the fallback where framing is refused.', 'pretty-link'),
-            ],
             'link-form-keywords'      => [
                 'label'   => __('Keywords & URL replacements', 'pretty-link'),
-                'summary' => __('Write naturally now, monetize later. Choose a phrase once and matching mentions become tracked links under your replacement rules — including posts you published years ago.', 'pretty-link'),
-            ],
-            'link-form-rotation'      => [
-                'label'   => __('Rotation & split testing', 'pretty-link'),
-                'summary' => __('Stop guessing which offer performs. Split traffic across destinations, watch the clicks land, and keep the one that actually earns.', 'pretty-link'),
+                'summary' => __('Write naturally now, link later. Choose a phrase once and matching mentions become tracked links under your replacement rules — including posts you published years ago.', 'pretty-link'),
             ],
             'link-form-targeting'     => [
                 'label'   => __('Smart targeting', 'pretty-link'),
-                'summary' => __('Send a visitor in Berlin somewhere different from one in Boston. Route by country, device, browser or time of day so nobody lands on an offer they cannot buy.', 'pretty-link'),
+                'summary' => __('Send a visitor in Berlin somewhere different from one in Boston. Route by country, device, browser or time of day so every visitor lands on the page meant for them. Or just ask your AI assistant: "Send Canadian visitors on /deal to the .ca store."', 'pretty-link'),
             ],
             'link-form-expiration'    => [
                 'label'   => __('Expiring links', 'pretty-link'),
-                'summary' => __('Promotions that end themselves. Retire a link on a date or after a set number of clicks, so an expired deal never keeps taking traffic.', 'pretty-link'),
+                'summary' => __('Promotions that end themselves. Retire a link on a date or after a set number of clicks, so an expired sponsor deal, giveaway or sale never keeps taking traffic.', 'pretty-link'),
             ],
             'link-form-qr'            => [
                 'label'   => __('Per-link QR codes', 'pretty-link'),
@@ -192,56 +167,23 @@ class ProUpsell
             ],
             'options-replacements'    => [
                 'label'   => __('Keyword & URL replacement engine', 'pretty-link'),
-                'summary' => __('Monetize an entire archive without opening a single old post. Set the rules once and links appear site-wide, with throttling and disclosure controls to keep it tasteful.', 'pretty-link'),
+                'summary' => __('Put your links to work across your whole archive without opening a single old post. Set the rules once and links appear site-wide, with throttling and disclosure controls to keep it tasteful.', 'pretty-link'),
             ],
             'options-link-health'     => [
                 'label'   => __('Link health monitoring', 'pretty-link'),
-                'summary' => __('A dead destination is a commission you never hear about. Scheduled checks find the broken ones and email you the list before your readers find them for you.', 'pretty-link'),
+                'summary' => __('A broken link is a lost click, whether it was headed to a sponsor, a signup or a sale. Scheduled checks find the broken ones and email you the list before your readers find them for you.', 'pretty-link'),
             ],
             'options-autocreate'      => [
                 'label'   => __('Auto-create links', 'pretty-link'),
-                'summary' => __('New posts arrive already earning. Publish, and the pretty links are created for you instead of waiting for someone to remember.', 'pretty-link'),
+                'summary' => __('Every new post gets its own short link, ready to share. Publish, and the pretty link is created for you instead of waiting for someone to remember.', 'pretty-link'),
             ],
-            // Add-on features (each is its own paid plugin, separate from
-            // Pretty Links Pro itself but bundled with Pro plans). The
-            // `'addon-*'` ID prefix marks them so locked-card surfaces and
-            // upsell URLs route to the per-add-on landing page rather than
-            // the generic `/pro/` upgrade path.
-            'addon-utms'              => [
-                'label'   => __('UTM Builder', 'pretty-link'),
-                'summary' => __('Campaign data you can actually trust. Build source, medium, campaign, content, term and ID tags on the link form itself, so your reports never hinge on someone hand-editing a URL correctly.', 'pretty-link'),
-            ],
-            'addon-user-links'        => [
-                'label'   => __('User Links — front-end dashboard', 'pretty-link'),
-                'summary' => __('Let your team or members make their own short links on a front-end page. They get self-service, you keep one tracked, branded link namespace and never hand out wp-admin logins.', 'pretty-link'),
-            ],
-            'addon-splash-pages'      => [
-                'label'   => __('Splash Pages', 'pretty-link'),
-                'summary' => __('Own the moment before the handoff. A branded page with your message, media and calls to action, plus an optional countdown, does your disclosure and your pitch on the way out.', 'pretty-link'),
-            ],
-            'addon-link-in-bio'       => [
-                'label'   => __('Link in Bio', 'pretty-link'),
-                'summary' => __('One link for every social profile, and it is yours rather than a rented page. Profile, stacked buttons and social icons on your own domain, with every tap tracked.', 'pretty-link'),
-            ],
-            'addon-product-displays'  => [
-                'label'   => __('Product Displays', 'pretty-link'),
-                'summary' => __('Turn a mention into a storefront. Drop styled product cards or grids into any post, page or Bio page by shortcode or block, with every button tracked as a pretty link.', 'pretty-link'),
-            ],
-            'addon-developer-tools'   => [
-                'label'   => __('Developer Tools', 'pretty-link'),
-                'summary' => __('Wire Pretty Links into the rest of your stack. A token-authenticated REST API and signed webhooks connect it to Make, Zapier, n8n, your dashboards or your CI.', 'pretty-link'),
-            ],
-            'options-alt-domain'      => [
-                'label'   => __('Alternate short domain', 'pretty-link'),
-                'summary' => __('Ship links on a short domain you already own, like go.yourbrand.com, without moving WordPress or running a second install.', 'pretty-link'),
-            ],
-            'links-categories'        => [
-                'label'   => __('Link categories', 'pretty-link'),
-                'summary' => __('Keep a thousand links findable. Group them by campaign, client or partner, then filter the dashboard and reports down to just that set.', 'pretty-link'),
+            'options-ai-pro'          => [
+                'label'   => __('More AI tools with Pro', 'pretty-link'),
+                'summary' => __('Let your assistant set up geo, device and time targeting, split tests, expiring links and conversion reports, break traffic down by country, device and browser, organize links into categories, and check for broken links.', 'pretty-link'),
             ],
             'reports-custom'          => [
                 'label'   => __('Custom reports & conversions', 'pretty-link'),
-                'summary' => __('Show conversions, not just traffic. Roll clicks up across any group of links and record real conversions with a one-line pixel on your thank-you page.', 'pretty-link'),
+                'summary' => __('Show results, not just traffic. Roll up every link in a campaign or sponsor deal and count real signups and sales with a one-line pixel on your thank-you page.', 'pretty-link'),
             ],
             'paylinks-fee-bypass'     => [
                 'label'   => __('Zero platform fee on PrettyPay', 'pretty-link'),
@@ -259,7 +201,26 @@ class ProUpsell
                 'label'   => __('Redirect turbo mode', 'pretty-link'),
                 'summary' => __('Serve redirects before WordPress even boots. On a busy site that is the difference between a redirect that feels instant and one that waits on a full page load.', 'pretty-link'),
             ],
-        ];
+        ] + self::addonFeatures();
+    }
+
+    /**
+     * Add-on entries for features(), keyed `addon-<name>`, so locked cards
+     * and onboarding show the same copy from PlanCatalog. The `addon-`
+     * prefix tells the locked cards to send Pro users to the Add-ons page
+     * instead of an "Upgrade to Pro" pitch.
+     *
+     * @return array<string, array{label: string, summary: string}>
+     */
+    private static function addonFeatures(): array
+    {
+        // Every add-on slug starts with `pretty-link-`; ProUpsellTest pins
+        // the resulting ids against the ones the JS looks up.
+        $out = [];
+        foreach (self::addons() as $slug => $addon) {
+            $out['addon-' . substr($slug, strlen('pretty-link-'))] = $addon;
+        }
+        return $out;
     }
 
     /**
@@ -268,7 +229,7 @@ class ProUpsell
      * Defers to {@see PlanCatalog::addons()} — the catalog is the single
      * source of truth for slugs, labels, and plan entitlement.
      *
-     * @return array<string, array{label: string, summary: string, url: string}>
+     * @return array<string, array{label: string, summary: string}>
      */
     public static function addons(): array
     {
@@ -277,10 +238,6 @@ class ProUpsell
             $out[$slug] = [
                 'label'   => $addon['label'],
                 'summary' => $addon['summary'],
-                // PlanCatalog holds the bare marketing URL; attribution is
-                // added here so every upsell-surface link is tagged while
-                // the catalog stays a clean source of truth.
-                'url'     => self::tagSalesUrl($addon['url'], 'addon-detail', $slug),
             ];
         }
         return $out;
@@ -329,7 +286,7 @@ class ProUpsell
     }
 
     /**
-     * Register the "Get More with Pro" submenu item under the Pretty Links
+     * Register the "Upgrade to Pro" submenu item under the Pretty Links
      * parent menu. Hidden entirely when Pro is active.
      *
      * WordPress lets you pass an external URL as the submenu's slug; the
@@ -339,7 +296,7 @@ class ProUpsell
      */
     public static function registerMenu(): void
     {
-        // Hide the "Get More with Pro" submenu only when Pro is installed
+        // Hide the "Upgrade to Pro" submenu only when Pro is installed
         // AND licensed. An unlicensed Pro install still needs the CTA
         // because the user hasn't yet paid — same rationale as the
         // PayLinks fee check in `Stripe\Fee`: license-gated money paths

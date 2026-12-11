@@ -39,7 +39,7 @@ class MigrationHealth
             'lite' => [
                 'option'  => Migrator::OPTION_STATE,
                 'backoff' => Migrator::RETRY_BACKOFF_KEY,
-                'label'   => __('Core (Lite)', 'pretty-link'),
+                'label'   => __('Core', 'pretty-link'),
             ],
         ];
 

@@ -7,6 +7,15 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'PrettyLinks\\Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
+    'PrettyLinks\\Abilities\\Ability' => $baseDir . '/src/Abilities/Ability.php',
+    'PrettyLinks\\Abilities\\ActivityLog' => $baseDir . '/src/Abilities/ActivityLog.php',
+    'PrettyLinks\\Abilities\\Announcement' => $baseDir . '/src/Abilities/Announcement.php',
+    'PrettyLinks\\Abilities\\Connection' => $baseDir . '/src/Abilities/Connection.php',
+    'PrettyLinks\\Abilities\\ContentLinker' => $baseDir . '/src/Abilities/ContentLinker.php',
+    'PrettyLinks\\Abilities\\LiteSettings' => $baseDir . '/src/Abilities/LiteSettings.php',
+    'PrettyLinks\\Abilities\\Registrar' => $baseDir . '/src/Abilities/Registrar.php',
+    'PrettyLinks\\Abilities\\Settings' => $baseDir . '/src/Abilities/Settings.php',
+    'PrettyLinks\\Abilities\\SettingsRegistry' => $baseDir . '/src/Abilities/SettingsRegistry.php',
     'PrettyLinks\\Addons\\AddonInstallSkin' => $baseDir . '/src/Addons/AddonInstallSkin.php',
     'PrettyLinks\\Addons\\AddonInstaller' => $baseDir . '/src/Addons/AddonInstaller.php',
     'PrettyLinks\\Admin\\AdminBar' => $baseDir . '/src/Admin/AdminBar.php',
@@ -241,6 +250,7 @@ return array(
     'PrettyLinks\\Repositories\\Links' => $baseDir . '/src/Repositories/Links.php',
     'PrettyLinks\\Rest\\CacheControl' => $baseDir . '/src/Rest/CacheControl.php',
     'PrettyLinks\\Rest\\Controllers\\AddonsController' => $baseDir . '/src/Rest/Controllers/AddonsController.php',
+    'PrettyLinks\\Rest\\Controllers\\AiController' => $baseDir . '/src/Rest/Controllers/AiController.php',
     'PrettyLinks\\Rest\\Controllers\\BaseController' => $baseDir . '/src/Rest/Controllers/BaseController.php',
     'PrettyLinks\\Rest\\Controllers\\ClicksController' => $baseDir . '/src/Rest/Controllers/ClicksController.php',
     'PrettyLinks\\Rest\\Controllers\\LicenseController' => $baseDir . '/src/Rest/Controllers/LicenseController.php',

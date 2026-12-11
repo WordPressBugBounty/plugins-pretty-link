@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Pretty Links 4.0.18\n"
+"Project-Id-Version: Pretty Links 4.0.19\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pretty-link\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-21T13:47:06+00:00\n"
+"POT-Creation-Date: 2026-12-11T14:39:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: pretty-link\n"
@@ -17,6 +17,9 @@ msgstr ""
 #. Plugin Name of the plugin
 #. Author of the plugin
 #: pretty-link.php
+#: src/Abilities/LiteSettings.php:40
+#: src/Abilities/Registrar.php:28
+#: src/Abilities/Registrar.php:150
 #: src/Admin/Page.php:52
 #: src/Admin/Page.php:94
 #: src/Admin/Page.php:114
@@ -25,7 +28,7 @@ msgstr ""
 #: src/Admin/Pages/Links.php:41
 #: src/Admin/Pages/Links.php:42
 #: src/Admin/Pages/WhatsNew.php:254
-#: src/Admin/PluginRow.php:59
+#: src/Admin/PluginRow.php:60
 #: src/Admin/TopBar.php:71
 #: src/Onboarding/Wizard.php:610
 #: assets/js/build/shared.js
@@ -34,17 +37,707 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: pretty-link.php
-msgid "https://prettylinks.com/pl/plugin-uri"
+msgid "https://prettylinks.com/"
 msgstr ""
 
 #. Description of the plugin
 #: pretty-link.php
-msgid "Shrink, track and share any URL using your website and brand."
+msgid "Branded, trackable short links on your own domain, for everything you share. Now with AI that manages them for you."
 msgstr ""
 
 #. Author URI of the plugin
 #: pretty-link.php
 msgid "https://prettylinks.com"
+msgstr ""
+
+#: src/Abilities/Ability.php:283
+msgid "Limit to these link IDs. Omit for the whole site."
+msgstr ""
+
+#. translators: %1$s: open link, %2$s: close link.
+#: src/Abilities/Announcement.php:32
+msgid "New: AI assistants like Claude, Cursor and VS Code can now create your Pretty Links and pull your click reports. %1$sSet up AI (MCP)%2$s"
+msgstr ""
+
+#: src/Abilities/ContentLinker.php:85
+msgid "Show these to the user and get their OK before placing a link. Spots marked \"safe\": false are in blocks that may not survive editing; only place a link there if the user agrees after being told it could break how that part of the post looks."
+msgstr ""
+
+#: src/Abilities/ContentLinker.php:113
+msgid "That text isn't in the post (outside existing links) at that position anymore. Run find-link-spots again."
+msgstr ""
+
+#: src/Abilities/ContentLinker.php:135
+#: src/Abilities/ContentLinker.php:222
+#: src/Abilities/ContentLinker.php:288
+msgid "That Pretty Link doesn't exist."
+msgstr ""
+
+#: src/Abilities/ContentLinker.php:163
+msgid "Show these to the user and get their OK before removing or replacing a link. Uses marked \"safe\": false are in blocks that may not survive editing."
+msgstr ""
+
+#: src/Abilities/ContentLinker.php:227
+msgid "That link isn't used in the post at that position anymore. Run find-link-uses again."
+msgstr ""
+
+#: src/Abilities/ContentLinker.php:263
+msgid "That post doesn't exist."
+msgstr ""
+
+#: src/Abilities/ContentLinker.php:266
+msgid "You don't have permission to edit that post."
+msgstr ""
+
+#: src/Abilities/ContentLinker.php:272
+msgid "Someone is editing that post right now. Try again once they're done."
+msgstr ""
+
+#. translators: %s: block name, e.g. "core/button".
+#: src/Abilities/ContentLinker.php:331
+msgid "That spot is inside a %s block, and revisions are off for this post, so a change there couldn't be undone. Not editing it. The user can make the change by hand in the editor."
+msgstr ""
+
+#. translators: %s: block name, e.g. "core/button".
+#: src/Abilities/ContentLinker.php:341
+msgid "That spot is inside a %s block. Editing that kind of block may break how that part of the post looks. Ask the user: \"Editing this type of block may break your page. Want me to try anyway? You can undo it from the post's Revisions screen.\" Only if they agree, call again with confirm_risky: true."
+msgstr ""
+
+#: src/Abilities/ContentLinker.php:349
+msgid "Couldn't make the change at that spot. Look the spots up again."
+msgstr ""
+
+#: src/Abilities/ContentLinker.php:356
+msgid "Saving this post from your account would strip some of its existing markup, so it wasn't changed. Ask an administrator to do it, or make the change in the editor."
+msgstr ""
+
+#. translators: %s: URL of the post's revisions screen.
+#: src/Abilities/ContentLinker.php:392
+msgid "Saved as a new revision. To undo, restore the previous revision: %s"
+msgstr ""
+
+#: src/Abilities/ContentLinker.php:395
+msgid "Revisions are off for this post, so to undo, change it back in the editor."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:46
+#: assets/js/build/options.js
+msgid "Default redirect"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:47
+msgid "Redirect type new links get unless one is chosen for the link."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:54
+#: assets/js/build/options.js
+msgid "Default nofollow"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:55
+msgid "New links get rel=\"nofollow\". Existing links keep their own setting."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:59
+#: assets/js/build/options.js
+msgid "Default sponsored"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:60
+msgid "New links get rel=\"sponsored\", for paid or affiliate links. Existing links keep their own setting."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:64
+msgid "Track clicks on new links"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:65
+msgid "Whether new links record clicks. Existing links keep their own setting."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:69
+#: assets/js/build/options.js
+msgid "Slug character count"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:70
+msgid "How many random characters an auto-generated slug has."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:77
+#: assets/js/build/options.js
+msgid "Allow spaces in slugs"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:78
+msgid "Keep spaces in slugs instead of turning them into dashes. Only matters on sites that already have slugs with spaces."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:82
+#: assets/js/build/options.js
+msgid "Reserved slug patterns"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:83
+msgid "Slugs new links may not use, one per line or comma-separated; * is a wildcard."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:87
+#: assets/js/build/options.js
+msgid "Allow admins to bypass reserved slugs"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:88
+msgid "Administrators can create links with reserved slugs."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:92
+#: assets/js/build/options.js
+msgid "Make the links list the first menu item"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:93
+msgid "Clicking Pretty Links in the admin menu opens the links list instead of the Dashboard."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:97
+msgid "Record clicks synchronously"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:98
+msgid "Compatibility mode: save each click before redirecting. Only turn on if clicks go missing."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:102
+#: assets/js/build/options.js
+msgid "Anonymize IP addresses"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:103
+msgid "Zero the last part of visitor IPs on clicks recorded from now on."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:107
+#: assets/js/build/options.js
+msgid "Filter bots from click counts"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:108
+msgid "Leave known crawlers and bots out of click counts from now on."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:112
+#: assets/js/build/options.js
+msgid "Blocked bot user-agent patterns"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:113
+msgid "Extra user-agent patterns to treat as bots, one per line."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:117
+#: assets/js/build/options.js
+msgid "Blocked IP addresses"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:118
+msgid "Clicks from these IPs or CIDR ranges aren't recorded, one per line (e.g. your own IP)."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:122
+#: assets/js/build/options.js
+msgid "Allowed IP addresses"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:123
+msgid "IPs that are never treated as bots, one per line."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:128
+msgid "A broad entry can match every visitor and silently stop all click tracking. Check each entry is specific."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:147
+#: assets/js/build/options.js
+msgid "Tracking mode"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:148
+msgid "\"normal\" records each click with its referrer, browser and IP; \"extended\" also works out device and OS; \"count\" (Simple) only keeps a click count per link, with no dates or details."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:155
+msgid "Switching into or out of Simple (\"count\") mode permanently deletes all recorded clicks. Switching between normal and extended deletes nothing."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:162
+#: assets/js/build/options.js
+msgid "Auto-delete click data older than"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:163
+msgid "How long click records are kept. \"never\" keeps them forever."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:170
+msgid "Clicks older than the chosen window are permanently deleted every day, starting within a day."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:188
+#: assets/js/build/options.js
+msgid "Enable PrettyPay™"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:189
+msgid "Show PrettyPay™ (Stripe payment links) in the admin. Existing payment links keep working when it's off."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:193
+msgid "PrettyPay™ thank-you page"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:194
+msgid "ID of the page buyers see after paying, unless a link sets its own. 0 for none."
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:201
+msgid "PrettyPay™ default currency"
+msgstr ""
+
+#: src/Abilities/LiteSettings.php:202
+msgid "Currency pre-selected for new PrettyPay™ products, as an ISO code like USD."
+msgstr ""
+
+#: src/Abilities/Registrar.php:29
+msgid "Create and manage Pretty Links short links and report on their clicks."
+msgstr ""
+
+#: src/Abilities/Registrar.php:112
+msgid "Pretty Links is in read-only mode, so AI assistants can look things up but not make changes. To allow changes, turn off Read-only mode in Pretty Links > Options > AI (MCP)."
+msgstr ""
+
+#: src/Abilities/Registrar.php:118
+msgid "This ability is turned off in Pretty Links > Options > AI (MCP)."
+msgstr ""
+
+#: src/Abilities/Registrar.php:146
+msgid "Link ID."
+msgstr ""
+
+#: src/Abilities/Registrar.php:154
+msgid "List links"
+msgstr ""
+
+#: src/Abilities/Registrar.php:155
+msgid "Search and list Pretty Links short links. Each link includes its ID, short URL (pretty_url), target URL, slug, name, redirect type and lifetime click counts. Set \"full\" to get every setting, or use get-link for one link."
+msgstr ""
+
+#: src/Abilities/Registrar.php:159
+msgid "Matches name, slug or target URL."
+msgstr ""
+
+#: src/Abilities/Registrar.php:164
+msgid "\"any\" lists live links (default); \"trashed\" lists links in the trash."
+msgstr ""
+
+#: src/Abilities/Registrar.php:168
+msgid "Only links with this redirect type."
+msgstr ""
+
+#: src/Abilities/Registrar.php:189
+msgid "Return every setting for each link instead of the basics. Much larger."
+msgstr ""
+
+#: src/Abilities/Registrar.php:206
+msgid "Get link"
+msgstr ""
+
+#: src/Abilities/Registrar.php:207
+msgid "Get one Pretty Link with all of its settings."
+msgstr ""
+
+#: src/Abilities/Registrar.php:216
+#: assets/js/build/add-new.js
+msgid "Create link"
+msgstr ""
+
+#: src/Abilities/Registrar.php:217
+msgid "Create a Pretty Links short link that redirects to a target URL. Leave the slug empty to generate a random one. Returns the new link, including its short URL (pretty_url)."
+msgstr ""
+
+#: src/Abilities/Registrar.php:230
+msgid "Update link"
+msgstr ""
+
+#: src/Abilities/Registrar.php:231
+msgid "Change an existing Pretty Link. Only the fields you pass are changed. Changing the slug changes the short URL, so old copies of it stop working."
+msgstr ""
+
+#: src/Abilities/Registrar.php:246
+#: assets/js/build/shared.js
+msgid "Duplicate link"
+msgstr ""
+
+#: src/Abilities/Registrar.php:247
+msgid "Copy a Pretty Link with all of its settings into a new link. Optionally give the copy its own slug and name; otherwise it gets a generated slug."
+msgstr ""
+
+#: src/Abilities/Registrar.php:252
+msgid "Slug for the copy, e.g. \"deal-2\". No leading slash."
+msgstr ""
+
+#: src/Abilities/Registrar.php:256
+msgid "Name for the copy."
+msgstr ""
+
+#: src/Abilities/Registrar.php:280
+msgid "Move link to trash"
+msgstr ""
+
+#: src/Abilities/Registrar.php:281
+msgid "Move a Pretty Link to the trash. Its short URL stops redirecting until the link is restored. Click history is kept."
+msgstr ""
+
+#: src/Abilities/Registrar.php:294
+#: assets/js/build/shared.js
+msgid "Restore link"
+msgstr ""
+
+#: src/Abilities/Registrar.php:295
+msgid "Restore a trashed Pretty Link so its short URL redirects again."
+msgstr ""
+
+#: src/Abilities/Registrar.php:308
+msgid "Get click summary"
+msgstr ""
+
+#: src/Abilities/Registrar.php:309
+msgid "Total clicks, unique clicks and daily average for a date range, site-wide or for specific links."
+msgstr ""
+
+#: src/Abilities/Registrar.php:318
+msgid "Get top links"
+msgstr ""
+
+#: src/Abilities/Registrar.php:319
+msgid "The links with the most (or fewest) clicks in a date range."
+msgstr ""
+
+#: src/Abilities/Registrar.php:329
+msgid "\"top\" for most clicked (default), \"bottom\" for least clicked."
+msgstr ""
+
+#: src/Abilities/Registrar.php:340
+msgid "List clicks"
+msgstr ""
+
+#: src/Abilities/Registrar.php:341
+msgid "Individual click records (time, referrer, browser, country, and so on), newest first. Empty when the site uses count-only tracking."
+msgstr ""
+
+#: src/Abilities/Registrar.php:346
+msgid "Only first clicks from each visitor."
+msgstr ""
+
+#: src/Abilities/Registrar.php:371
+msgid "Find link spots"
+msgstr ""
+
+#: src/Abilities/Registrar.php:372
+msgid "Find where a phrase is mentioned in site content (posts, pages and custom post types), so a Pretty Link can be placed there. Returns each spot with its post, a snippet, its occurrence number in the post, its block type, and whether it is safe to edit. Already-linked text and code are skipped. Always show the spots to the user and get their OK before calling place-link-in-post."
+msgstr ""
+
+#: src/Abilities/Registrar.php:377
+msgid "The exact words to look for, e.g. \"Lumen camera bag\"."
+msgstr ""
+
+#: src/Abilities/Registrar.php:381
+#: src/Abilities/Registrar.php:439
+msgid "Only this post type, e.g. \"post\", \"page\" or a custom post type. Omit for all."
+msgstr ""
+
+#: src/Abilities/Registrar.php:383
+#: src/Abilities/Registrar.php:441
+msgid "Only this post, page or entry."
+msgstr ""
+
+#: src/Abilities/Registrar.php:396
+msgid "Place link in content"
+msgstr ""
+
+#: src/Abilities/Registrar.php:397
+msgid "Turn one mention of a phrase in a post, page or custom post type entry into a Pretty Link, marked up exactly as the editor's Pretty Link button would. Use a spot from find-link-spots that the user approved. Plain text (classic content, paragraphs, headings, lists, quotes) is edited directly. Other block types are refused unless the user agrees to the risk and you pass confirm_risky: true; that is refused outright when the post has no revisions to undo with. Saves a revision and returns how to undo."
+msgstr ""
+
+#: src/Abilities/Registrar.php:400
+msgid "The Pretty Link to link to."
+msgstr ""
+
+#: src/Abilities/Registrar.php:404
+msgid "The exact words to turn into the link, as passed to find-link-spots."
+msgstr ""
+
+#: src/Abilities/Registrar.php:409
+msgid "Which mention in the post, from find-link-spots."
+msgstr ""
+
+#: src/Abilities/Registrar.php:413
+msgid "Only true after the user explicitly agreed to edit a block that find-link-spots marked safe: false."
+msgstr ""
+
+#: src/Abilities/Registrar.php:433
+msgid "Find link uses"
+msgstr ""
+
+#: src/Abilities/Registrar.php:434
+msgid "Find where a Pretty Link is already used in site content (posts, pages and custom post types), with the linked text, its occurrence number in the post, its block type, and whether it is safe to edit. Always show the uses to the user and get their OK before calling remove-link-from-content or replace-link-in-content."
+msgstr ""
+
+#: src/Abilities/Registrar.php:454
+msgid "Remove link from content"
+msgstr ""
+
+#: src/Abilities/Registrar.php:455
+msgid "Remove one use of a Pretty Link from a post, page or custom post type entry, keeping the linked words as plain text. Use a spot from find-link-uses that the user approved. Same safety rules as place-link-in-post. Saves a revision and returns how to undo."
+msgstr ""
+
+#: src/Abilities/Registrar.php:458
+#: src/Abilities/Registrar.php:489
+msgid "The Pretty Link currently used there."
+msgstr ""
+
+#: src/Abilities/Registrar.php:462
+#: src/Abilities/Registrar.php:493
+msgid "Which use in the post, from find-link-uses."
+msgstr ""
+
+#: src/Abilities/Registrar.php:466
+#: src/Abilities/Registrar.php:497
+msgid "Only true after the user explicitly agreed to edit a block that find-link-uses marked safe: false."
+msgstr ""
+
+#: src/Abilities/Registrar.php:485
+msgid "Replace link in content"
+msgstr ""
+
+#: src/Abilities/Registrar.php:486
+msgid "Point one use of a Pretty Link at a different Pretty Link, keeping the linked words. Use a spot from find-link-uses that the user approved. Done as one edit, so there is one revision to undo. Same safety rules as place-link-in-post."
+msgstr ""
+
+#: src/Abilities/Registrar.php:500
+msgid "The Pretty Link to use instead."
+msgstr ""
+
+#: src/Abilities/Registrar.php:519
+msgid "Get settings"
+msgstr ""
+
+#: src/Abilities/Registrar.php:520
+msgid "Site-wide Pretty Links settings (and those of Pro and any add-ons installed) with their current values. Each has a key, group, label, description, value, a JSON schema of allowed values, and \"risky\": true when changing it can break shared links, delete data, stop tracking or change access (risk_note says how). Use it to answer \"why\" questions about how the site behaves, and before update-settings."
+msgstr ""
+
+#: src/Abilities/Registrar.php:525
+msgid "Only settings in these groups, e.g. \"Pretty Links\", \"Pretty Links Pro\" or an add-on's name."
+msgstr ""
+
+#: src/Abilities/Registrar.php:530
+msgid "Only these setting keys."
+msgstr ""
+
+#: src/Abilities/Registrar.php:545
+#: src/Abilities/Registrar.php:588
+msgid "Change settings"
+msgstr ""
+
+#: src/Abilities/Registrar.php:546
+msgid "Change one or more site-wide settings in one call, keyed by the keys from get-settings. Values must match each setting's schema. If any change is risky, nothing is saved and the error explains what could happen: tell the user, and only if they agree call again with confirm_risky: true. All or nothing: if one change fails, the others are put back. The result lists each change with its old and new value, plus the values to send to undo it."
+msgstr ""
+
+#: src/Abilities/Registrar.php:551
+msgid "New values keyed by setting key, e.g. {\"link_nofollow\": false}."
+msgstr ""
+
+#: src/Abilities/Registrar.php:555
+msgid "Only true after the user explicitly agreed to the risky changes this call makes."
+msgstr ""
+
+#: src/Abilities/Registrar.php:582
+msgid "View links"
+msgstr ""
+
+#: src/Abilities/Registrar.php:583
+msgid "Create & edit links"
+msgstr ""
+
+#: src/Abilities/Registrar.php:584
+msgid "Trash & restore links"
+msgstr ""
+
+#: src/Abilities/Registrar.php:585
+msgid "View reports"
+msgstr ""
+
+#: src/Abilities/Registrar.php:586
+msgid "Add & remove links in site content (posts, pages, CPTs)"
+msgstr ""
+
+#: src/Abilities/Registrar.php:587
+msgid "View settings"
+msgstr ""
+
+#: src/Abilities/Registrar.php:619
+msgid "Show me my 20 newest links."
+msgstr ""
+
+#: src/Abilities/Registrar.php:620
+msgid "Find my links that point to amazon.com."
+msgstr ""
+
+#: src/Abilities/Registrar.php:623
+msgid "What are the settings on my /deal link?"
+msgstr ""
+
+#: src/Abilities/Registrar.php:626
+msgid "Make a link called /spring-sale that goes to https://example.com/sale."
+msgstr ""
+
+#: src/Abilities/Registrar.php:627
+msgid "Create a nofollow, sponsored link for this affiliate URL: …"
+msgstr ""
+
+#: src/Abilities/Registrar.php:630
+msgid "Point /deal at https://example.com/new-offer instead."
+msgstr ""
+
+#: src/Abilities/Registrar.php:631
+msgid "Turn on parameter forwarding for /newsletter."
+msgstr ""
+
+#: src/Abilities/Registrar.php:634
+msgid "Copy /spring-sale as /summer-sale."
+msgstr ""
+
+#: src/Abilities/Registrar.php:637
+msgid "Move /old-promo to the trash."
+msgstr ""
+
+#: src/Abilities/Registrar.php:640
+msgid "Bring back the /old-promo link I trashed."
+msgstr ""
+
+#: src/Abilities/Registrar.php:643
+msgid "How many clicks did my links get last month?"
+msgstr ""
+
+#: src/Abilities/Registrar.php:644
+msgid "How is /deal doing this week?"
+msgstr ""
+
+#: src/Abilities/Registrar.php:647
+msgid "Which 10 links got the most clicks in the last 30 days?"
+msgstr ""
+
+#: src/Abilities/Registrar.php:648
+msgid "Which links barely get clicked?"
+msgstr ""
+
+#: src/Abilities/Registrar.php:651
+msgid "Show the last 20 clicks on /deal."
+msgstr ""
+
+#: src/Abilities/Registrar.php:654
+msgid "Where have I mentioned Lumen camera bags in my posts?"
+msgstr ""
+
+#: src/Abilities/Registrar.php:657
+msgid "Link my mentions of \"Lumen camera bag\" to /lumen. Show me where first."
+msgstr ""
+
+#: src/Abilities/Registrar.php:660
+msgid "Where am I using my /lumen link?"
+msgstr ""
+
+#: src/Abilities/Registrar.php:663
+msgid "The Lumen deal ended. Take /lumen out of my posts but keep the words."
+msgstr ""
+
+#: src/Abilities/Registrar.php:666
+msgid "Swap /lumen for /northwind everywhere I link it. Show me each spot first."
+msgstr ""
+
+#: src/Abilities/Registrar.php:669
+msgid "Why aren't my clicks showing dates and referrers?"
+msgstr ""
+
+#: src/Abilities/Registrar.php:672
+msgid "Set up Pretty Links for my podcast: new links should be 301, nofollow and sponsored."
+msgstr ""
+
+#: src/Abilities/Registrar.php:710
+msgid "Target URL the short link redirects to."
+msgstr ""
+
+#: src/Abilities/Registrar.php:714
+msgid "Path after the site address, e.g. \"deal\" for example.com/deal. No leading slash."
+msgstr ""
+
+#: src/Abilities/Registrar.php:718
+msgid "Internal name. Defaults to the target page title."
+msgstr ""
+
+#: src/Abilities/Registrar.php:730
+msgid "Add rel=\"nofollow\"."
+msgstr ""
+
+#: src/Abilities/Registrar.php:734
+msgid "Add rel=\"sponsored\"."
+msgstr ""
+
+#: src/Abilities/Registrar.php:738
+msgid "Record clicks on this link."
+msgstr ""
+
+#: src/Abilities/Registrar.php:742
+msgid "Pass query parameters on the short URL through to the target."
+msgstr ""
+
+#: src/Abilities/Registrar.php:746
+msgid "Open in a new tab when inserted into content."
+msgstr ""
+
+#: src/Abilities/Registrar.php:761
+msgid "Start day, YYYY-MM-DD in the site timezone. Defaults to 30 days ago."
+msgstr ""
+
+#: src/Abilities/Registrar.php:765
+msgid "End day (inclusive), YYYY-MM-DD in the site timezone. Defaults to today."
+msgstr ""
+
+#: src/Abilities/SettingsRegistry.php:205
+msgid "Pass the settings to change, keyed by setting key. Use get-settings to see them."
+msgstr ""
+
+#. translators: %s: comma-separated setting keys.
+#: src/Abilities/SettingsRegistry.php:214
+msgid "Unknown setting: %s. Use get-settings to see the keys that can be changed."
+msgstr ""
+
+#: src/Abilities/SettingsRegistry.php:241
+msgid "Those settings already had those values, so nothing changed."
+msgstr ""
+
+#. translators: %s: list of risky settings and what each change can do.
+#: src/Abilities/SettingsRegistry.php:259
+msgid "Nothing was changed. These changes are risky: %s Tell the user exactly what could happen and ask if they want to go ahead. Only if they agree, call again with confirm_risky: true."
+msgstr ""
+
+#. translators: 1: setting label, 2: error message.
+#: src/Abilities/SettingsRegistry.php:276
+msgid "Couldn't change %1$s: %2$s Nothing was changed."
+msgstr ""
+
+#: src/Abilities/SettingsRegistry.php:299
+msgid "To put these back, call update-settings with these values."
 msgstr ""
 
 #: src/Addons/AddonInstaller.php:45
@@ -84,35 +777,30 @@ msgid "301 Moved Permanently"
 msgstr ""
 
 #: src/Admin/Assets.php:478
-#: src/Admin/Upsell/ProUpsell.php:146
 msgid "Cloaked redirect"
 msgstr ""
 
-#: src/Admin/Assets.php:483
-#: src/Admin/Upsell/ProUpsell.php:150
+#: src/Admin/Assets.php:482
 msgid "Meta Refresh redirect"
 msgstr ""
 
-#: src/Admin/Assets.php:488
-#: src/Admin/Upsell/ProUpsell.php:154
+#: src/Admin/Assets.php:486
 msgid "JavaScript redirect"
 msgstr ""
 
-#: src/Admin/Assets.php:493
-#: src/Admin/Upsell/ProUpsell.php:158
+#: src/Admin/Assets.php:490
 msgid "Pixel redirect"
 msgstr ""
 
-#: src/Admin/Assets.php:498
-#: src/Admin/Upsell/ProUpsell.php:162
+#: src/Admin/Assets.php:494
 msgid "Pretty Bar redirect"
 msgstr ""
 
-#: src/Admin/Assets.php:515
+#: src/Admin/Assets.php:510
 msgid "307 Temporary Redirect (legacy)"
 msgstr ""
 
-#: src/Admin/Assets.php:532
+#: src/Admin/Assets.php:527
 msgid "PrettyPay™ Link (Stripe)"
 msgstr ""
 
@@ -145,7 +833,7 @@ msgid "Create Pretty Link"
 msgstr ""
 
 #: src/Admin/MigrationHealth.php:42
-msgid "Core (Lite)"
+msgid "Core"
 msgstr ""
 
 #: src/Admin/MigrationHealth.php:130
@@ -380,7 +1068,7 @@ msgid "Send visitors across several destinations and see which one performs best
 msgstr ""
 
 #: src/Admin/Pages/WhatsNew.php:144
-#: src/Admin/Upsell/ProUpsell.php:174
+#: src/Admin/Upsell/ProUpsell.php:149
 msgid "Smart targeting"
 msgstr ""
 
@@ -405,15 +1093,15 @@ msgid "Wrap any destination in a branded top bar, bottom bar, or floating pill, 
 msgstr ""
 
 #: src/Admin/Pages/WhatsNew.php:159
-msgid "Automatic affiliate linking"
+msgid "Automatic keyword linking"
 msgstr ""
 
 #: src/Admin/Pages/WhatsNew.php:160
-msgid "Turn keywords into links automatically across posts, pages, custom post types, WooCommerce, and more. Pretty Links can also rewrite existing URLs and create new links from patterns in your content, so your published writing earns without manual edits."
+msgid "Turn keywords into links automatically across posts, pages, custom post types, WooCommerce, and more. Pretty Links can also rewrite existing URLs and create new links from patterns in your content, so your published writing keeps working without manual edits."
 msgstr ""
 
 #: src/Admin/Pages/WhatsNew.php:164
-#: src/Admin/Upsell/ProUpsell.php:198
+#: src/Admin/Upsell/ProUpsell.php:173
 msgid "Link health monitoring"
 msgstr ""
 
@@ -422,7 +1110,6 @@ msgid "Scheduled checks catch broken destinations before your visitors do, with 
 msgstr ""
 
 #: src/Admin/Pages/WhatsNew.php:169
-#: src/Admin/Upsell/ProUpsell.php:239
 msgid "Link categories"
 msgstr ""
 
@@ -431,7 +1118,7 @@ msgid "Organize hundreds or thousands of links into categories, then filter the 
 msgstr ""
 
 #: src/Admin/Pages/WhatsNew.php:174
-#: src/Admin/Upsell/ProUpsell.php:178
+#: src/Admin/Upsell/ProUpsell.php:153
 msgid "Expiring links"
 msgstr ""
 
@@ -444,16 +1131,16 @@ msgid "Cloaked & referrer-wiping redirects"
 msgstr ""
 
 #: src/Admin/Pages/WhatsNew.php:180
-msgid "Go beyond 301/302/307 with cloak, JavaScript, and Pretty Bar redirects. Meta Refresh even clears the Referer header, so merchants can't see where your affiliate clicks came from and your traffic sources stay private."
+msgid "Go beyond 301/302 with cloak, JavaScript, and Pretty Bar redirects. Meta Refresh even clears the Referer header, so destinations can't see where your clicks came from and your traffic sources stay private."
 msgstr ""
 
 #: src/Admin/Pages/WhatsNew.php:184
-#: src/Admin/Upsell/ProUpsell.php:259
+#: src/Admin/Upsell/ProUpsell.php:201
 msgid "Redirect turbo mode"
 msgstr ""
 
 #: src/Admin/Pages/WhatsNew.php:185
-msgid "Pro installs a small must-use plugin that answers pretty-link requests before the rest of WordPress loads, skipping your theme, plugins, and page builder. Built for high-traffic affiliate sites."
+msgid "Pro installs a small must-use plugin that answers pretty-link requests before the rest of WordPress loads, skipping your theme, plugins, and page builder. Built for high-traffic sites."
 msgstr ""
 
 #: src/Admin/Pages/WhatsNew.php:189
@@ -473,8 +1160,8 @@ msgid "Pro adds summary cards, an over-time line chart, a top-links list, and br
 msgstr ""
 
 #: src/Admin/Pages/WhatsNew.php:206
-#: src/Admin/Upsell/LinkInBioLocked.php:28
-#: src/Admin/Upsell/ProUpsell.php:223
+#: src/Admin/Upsell/LinkInBioLocked.php:27
+#: src/Admin/Upsell/LinkInBioLocked.php:37
 #: src/Licensing/PlanCatalog.php:90
 msgid "Link in Bio"
 msgstr ""
@@ -484,8 +1171,7 @@ msgid "Publish one page on your own domain with all the links you want to share.
 msgstr ""
 
 #: src/Admin/Pages/WhatsNew.php:211
-#: src/Admin/Upsell/DeveloperToolsLocked.php:30
-#: src/Admin/Upsell/ProUpsell.php:231
+#: src/Admin/Upsell/DeveloperToolsLocked.php:27
 #: src/Licensing/PlanCatalog.php:96
 msgid "Developer Tools"
 msgstr ""
@@ -495,7 +1181,6 @@ msgid "A documented REST API and webhook events for when links are added, update
 msgstr ""
 
 #: src/Admin/Pages/WhatsNew.php:216
-#: src/Admin/Upsell/ProUpsell.php:219
 #: src/Licensing/PlanCatalog.php:108
 #: assets/js/build/shared.js
 msgid "Splash Pages"
@@ -506,8 +1191,7 @@ msgid "A new splash redirect that shows a branded page (heading, image or video,
 msgstr ""
 
 #: src/Admin/Pages/WhatsNew.php:221
-#: src/Admin/Upsell/ProductDisplaysLocked.php:31
-#: src/Admin/Upsell/ProUpsell.php:227
+#: src/Admin/Upsell/ProductDisplaysLocked.php:27
 #: src/Licensing/PlanCatalog.php:102
 msgid "Product Displays"
 msgstr ""
@@ -557,12 +1241,12 @@ msgid "Unlock even more with Pro"
 msgstr ""
 
 #: src/Admin/Pages/WhatsNew.php:281
-msgid "Pro builds on the same foundation with extra tools for affiliate marketers and content creators."
+msgid "Pro builds on the same foundation with extra tools for creators, newsletters, sellers and affiliates."
 msgstr ""
 
 #. translators: suffix appended to Pro-locked options in the Lite dropdown.
 #: src/Admin/Pages/WhatsNew.php:286
-#: src/Admin/Upsell/ProUpsell.php:573
+#: src/Admin/Upsell/ProUpsell.php:530
 #: src/Licensing/PlanCatalog.php:218
 #: assets/js/build/shared.js
 msgid "Pro"
@@ -597,20 +1281,20 @@ msgstr ""
 msgid "Back to dashboard"
 msgstr ""
 
-#: src/Admin/PluginRow.php:24
+#: src/Admin/PluginRow.php:25
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/PluginRow.php:27
+#: src/Admin/PluginRow.php:28
 msgid "Docs"
 msgstr ""
 
-#: src/Admin/PluginRow.php:30
+#: src/Admin/PluginRow.php:31
 msgid "Manage License"
 msgstr ""
 
 #. Translators: %s: link to the WordPress.org review page.
-#: src/Admin/PluginRow.php:57
+#: src/Admin/PluginRow.php:58
 msgid "Please rate %s on WordPress.org"
 msgstr ""
 
@@ -618,37 +1302,37 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: src/Admin/Upsell/AddonMenuLocked.php:82
+#: src/Admin/Upsell/AddonMenuLocked.php:77
 msgid "ADD-ON"
 msgstr ""
 
-#: src/Admin/Upsell/AddonMenuLocked.php:83
+#: src/Admin/Upsell/AddonMenuLocked.php:78
 #: src/Admin/Upsell/CustomReportsLocked.php:44
 msgid "PRO"
 msgstr ""
 
-#: src/Admin/Upsell/AddonMenuLocked.php:139
+#: src/Admin/Upsell/AddonMenuLocked.php:134
 #: assets/js/build/shared.js
 msgid "Already installed."
 msgstr ""
 
-#: src/Admin/Upsell/AddonMenuLocked.php:141
+#: src/Admin/Upsell/AddonMenuLocked.php:136
 msgid "This add-on is on your site but currently deactivated. Activate it to start using it."
 msgstr ""
 
-#: src/Admin/Upsell/AddonMenuLocked.php:149
+#: src/Admin/Upsell/AddonMenuLocked.php:144
 #: assets/js/build/shared.js
 msgid "Activate add-on"
 msgstr ""
 
 #. Translators: %s: add-on name.
 #. translators: %s: add-on name.
-#: src/Admin/Upsell/AddonMenuLocked.php:162
+#: src/Admin/Upsell/AddonMenuLocked.php:157
 #: assets/js/build/shared.js
 msgid "%s is a Pretty Links add-on."
 msgstr ""
 
-#: src/Admin/Upsell/AddonMenuLocked.php:171
+#: src/Admin/Upsell/AddonMenuLocked.php:166
 #: assets/js/build/shared.js
 msgid "View add-ons"
 msgstr ""
@@ -659,207 +1343,151 @@ msgid "Custom Reports"
 msgstr ""
 
 #: src/Admin/Upsell/CustomReportsLocked.php:68
-#: src/Admin/Upsell/ProUpsell.php:243
+#: src/Admin/Upsell/ProUpsell.php:185
 msgid "Custom reports & conversions"
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:55
+#: src/Admin/Upsell/DeveloperToolsLocked.php:38
+msgctxt "admin menu label for Developer Tools"
+msgid "Developer"
+msgstr ""
+
+#: src/Admin/Upsell/ProductDisplaysLocked.php:38
+msgctxt "admin menu label for Product Displays"
+msgid "Products"
+msgstr ""
+
+#: src/Admin/Upsell/ProUpsell.php:54
 #: assets/js/build/shared.js
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:147
-msgid "Your domain stays in the address bar instead of the raw affiliate URL, so the link reads as yours. Destinations that refuse framing fall back to a normal redirect."
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:151
-msgid "Merchants stop seeing which of your pages sent the click. Keep your best-converting placements to yourself instead of handing rivals a map of what works."
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:155
-msgid "Hands the visitor off from the browser rather than the server, with an optional per-link delay so your page can do its work before they move on."
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:159
-msgid "A link with no destination. Embed it in an email or a page and every load is recorded as a click, so opens and views land in the same reports as everything else."
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:163
-msgid "Stay on screen after the click. Your logo, message and share buttons ride above the destination, turning a click you used to lose into another touch — with a normal redirect as the fallback where framing is refused."
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:166
+#: src/Admin/Upsell/ProUpsell.php:145
 msgid "Keywords & URL replacements"
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:167
-msgid "Write naturally now, monetize later. Choose a phrase once and matching mentions become tracked links under your replacement rules — including posts you published years ago."
+#: src/Admin/Upsell/ProUpsell.php:146
+msgid "Write naturally now, link later. Choose a phrase once and matching mentions become tracked links under your replacement rules — including posts you published years ago."
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:170
-msgid "Rotation & split testing"
+#: src/Admin/Upsell/ProUpsell.php:150
+msgid "Send a visitor in Berlin somewhere different from one in Boston. Route by country, device, browser or time of day so every visitor lands on the page meant for them. Or just ask your AI assistant: \"Send Canadian visitors on /deal to the .ca store.\""
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:171
-msgid "Stop guessing which offer performs. Split traffic across destinations, watch the clicks land, and keep the one that actually earns."
+#: src/Admin/Upsell/ProUpsell.php:154
+msgid "Promotions that end themselves. Retire a link on a date or after a set number of clicks, so an expired sponsor deal, giveaway or sale never keeps taking traffic."
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:175
-msgid "Send a visitor in Berlin somewhere different from one in Boston. Route by country, device, browser or time of day so nobody lands on an offer they cannot buy."
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:179
-msgid "Promotions that end themselves. Retire a link on a date or after a set number of clicks, so an expired deal never keeps taking traffic."
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:182
+#: src/Admin/Upsell/ProUpsell.php:157
 msgid "Per-link QR codes"
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:183
+#: src/Admin/Upsell/ProUpsell.php:158
 msgid "Take a link off the screen and into the world. Generate a PNG or SVG code with your logo and colors for packaging, slides or print, and track the scans like any other click."
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:186
+#: src/Admin/Upsell/ProUpsell.php:161
 msgid "Pretty Bar templates"
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:187
+#: src/Admin/Upsell/ProUpsell.php:162
 msgid "Brand the handoff once. Build the bar with your logo, colors and buttons, and every Pretty Bar link uses it, falling back to a normal redirect where the destination refuses framing."
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:190
+#: src/Admin/Upsell/ProUpsell.php:165
 msgid "Social share buttons"
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:191
+#: src/Admin/Upsell/ProUpsell.php:166
 msgid "Turn readers into distributors. Where a post has a pretty link, the share bar points at it, so every share people spread lands back in your click reports; posts without one share the plain permalink."
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:194
+#: src/Admin/Upsell/ProUpsell.php:169
 msgid "Keyword & URL replacement engine"
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:195
-msgid "Monetize an entire archive without opening a single old post. Set the rules once and links appear site-wide, with throttling and disclosure controls to keep it tasteful."
+#: src/Admin/Upsell/ProUpsell.php:170
+msgid "Put your links to work across your whole archive without opening a single old post. Set the rules once and links appear site-wide, with throttling and disclosure controls to keep it tasteful."
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:199
-msgid "A dead destination is a commission you never hear about. Scheduled checks find the broken ones and email you the list before your readers find them for you."
+#: src/Admin/Upsell/ProUpsell.php:174
+msgid "A broken link is a lost click, whether it was headed to a sponsor, a signup or a sale. Scheduled checks find the broken ones and email you the list before your readers find them for you."
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:202
+#: src/Admin/Upsell/ProUpsell.php:177
 msgid "Auto-create links"
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:203
-msgid "New posts arrive already earning. Publish, and the pretty links are created for you instead of waiting for someone to remember."
+#: src/Admin/Upsell/ProUpsell.php:178
+msgid "Every new post gets its own short link, ready to share. Publish, and the pretty link is created for you instead of waiting for someone to remember."
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:211
-msgid "UTM Builder"
+#: src/Admin/Upsell/ProUpsell.php:181
+msgid "More AI tools with Pro"
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:212
-#: src/Licensing/PlanCatalog.php:115
-msgid "Campaign data you can actually trust. Build source, medium, campaign, content, term and ID tags on the link form itself, so your reports never hinge on someone hand-editing a URL correctly."
+#: src/Admin/Upsell/ProUpsell.php:182
+msgid "Let your assistant set up geo, device and time targeting, split tests, expiring links and conversion reports, break traffic down by country, device and browser, organize links into categories, and check for broken links."
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:215
-msgid "User Links — front-end dashboard"
+#: src/Admin/Upsell/ProUpsell.php:186
+msgid "Show results, not just traffic. Roll up every link in a campaign or sponsor deal and count real signups and sales with a one-line pixel on your thank-you page."
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:216
-msgid "Let your team or members make their own short links on a front-end page. They get self-service, you keep one tracked, branded link namespace and never hand out wp-admin logins."
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:220
-msgid "Own the moment before the handoff. A branded page with your message, media and calls to action, plus an optional countdown, does your disclosure and your pitch on the way out."
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:224
-#: src/Licensing/PlanCatalog.php:91
-msgid "One link for every social profile, and it is yours rather than a rented page. Profile, stacked buttons and social icons on your own domain, with every tap tracked."
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:228
-msgid "Turn a mention into a storefront. Drop styled product cards or grids into any post, page or Bio page by shortcode or block, with every button tracked as a pretty link."
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:232
-msgid "Wire Pretty Links into the rest of your stack. A token-authenticated REST API and signed webhooks connect it to Make, Zapier, n8n, your dashboards or your CI."
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:235
-msgid "Alternate short domain"
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:236
-msgid "Ship links on a short domain you already own, like go.yourbrand.com, without moving WordPress or running a second install."
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:240
-msgid "Keep a thousand links findable. Group them by campaign, client or partner, then filter the dashboard and reports down to just that set."
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:244
-msgid "Show conversions, not just traffic. Roll clicks up across any group of links and record real conversions with a one-line pixel on your thank-you page."
-msgstr ""
-
-#: src/Admin/Upsell/ProUpsell.php:247
+#: src/Admin/Upsell/ProUpsell.php:189
 msgid "Zero platform fee on PrettyPay"
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:248
+#: src/Admin/Upsell/ProUpsell.php:190
 msgid "Keep the whole sale. Pro drops the 3% platform fee from every PrettyPay checkout, so past a few hundred dollars a month the upgrade has already paid for itself."
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:251
+#: src/Admin/Upsell/ProUpsell.php:193
 msgid "Bookmarklet"
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:252
+#: src/Admin/Upsell/ProUpsell.php:194
 msgid "Make a link while you are reading the page. One click from your bookmarks bar, no tab switching, no copy and paste back into wp-admin."
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:255
+#: src/Admin/Upsell/ProUpsell.php:197
 msgid "Duplicate keywords"
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:256
+#: src/Admin/Upsell/ProUpsell.php:198
 msgid "Find the phrases claimed by more than one link and settle them, so automatic replacements always point where you meant."
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:260
+#: src/Admin/Upsell/ProUpsell.php:202
 msgid "Serve redirects before WordPress even boots. On a busy site that is the difference between a redirect that feels instant and one that waits on a full page load."
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:374
+#: src/Admin/Upsell/ProUpsell.php:331
 #: assets/js/build/shared.js
 msgid "Upgrade to Pretty Links Pro"
 msgstr ""
 
 #. Translators: %s: plan label, e.g. "Marketer".
-#: src/Admin/Upsell/ProUpsell.php:446
+#: src/Admin/Upsell/ProUpsell.php:403
 msgid "Upgrade to %s to finish setup"
 msgstr ""
 
 #. Translators: %s: plan label.
-#: src/Admin/Upsell/ProUpsell.php:451
+#: src/Admin/Upsell/ProUpsell.php:408
 msgid "Upgrade to %s"
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:518
+#: src/Admin/Upsell/ProUpsell.php:475
 #: src/Onboarding/views/features.php:103
 msgid "Already active"
 msgstr ""
 
-#: src/Admin/Upsell/ProUpsell.php:518
+#: src/Admin/Upsell/ProUpsell.php:475
 msgid "Pro add-on"
 msgstr ""
 
 #. Translators: %s: feature name, e.g. "Link health monitoring".
-#: src/Admin/Upsell/ProUpsell.php:562
+#: src/Admin/Upsell/ProUpsell.php:519
 msgid "%s (Pro feature)"
 msgstr ""
 
@@ -977,21 +1605,21 @@ msgid "Pretty Links sets one of these short-lived cookies on every redirect to s
 msgstr ""
 
 #. Translators: %s: licensed edition name.
-#: src/Licensing/EditionMismatch.php:129
+#: src/Licensing/EditionMismatch.php:134
 msgid "Install %s now."
 msgstr ""
 
-#: src/Licensing/EditionMismatch.php:137
+#: src/Licensing/EditionMismatch.php:142
 msgid "Pretty Links edition mismatch."
 msgstr ""
 
 #. Translators: %1$s: installed edition name, %2$s: licensed edition name.
-#: src/Licensing/EditionMismatch.php:140
+#: src/Licensing/EditionMismatch.php:145
 msgid "You have %1$s installed, but your license is for %2$s."
 msgstr ""
 
 #. Translators: %1$s: installed edition name, %2$s: licensed edition name.
-#: src/Licensing/EditionMismatch.php:302
+#: src/Licensing/EditionMismatch.php:307
 msgid "Heads up: you have %1$s installed but your license is for %2$s. Install the correct edition to resume updates."
 msgstr ""
 
@@ -1011,24 +1639,24 @@ msgstr ""
 msgid "Installed successfully, but the plugin file could not be located."
 msgstr ""
 
-#: src/Licensing/LicenseManager.php:341
+#: src/Licensing/LicenseManager.php:343
 msgid "License activated, but its details could not be loaded from the licensing server. They will appear on the next successful check."
 msgstr ""
 
-#: src/Licensing/LicenseManager.php:419
+#: src/Licensing/LicenseManager.php:421
 msgid "Activation failed. Double-check the key and try again, or contact support if it keeps failing."
 msgstr ""
 
-#: src/Licensing/LicenseManager.php:587
+#: src/Licensing/LicenseManager.php:591
 msgid "Your wp-config.php defines PRLI_MOTHERSHIP_DOMAIN, which Pretty Links no longer reads. Licensing is talking to the production server. Replace it with PRLI_MOTHERSHIP_API_BASE_URL (a full URL ending in /api/v1/)."
 msgstr ""
 
-#: src/Licensing/LicenseManager.php:975
+#: src/Licensing/LicenseManager.php:1084
 msgid "PRETTYLINK_LICENSE_KEY and PRLI_LICENSE_KEY are both set to different license keys. Pretty Links cannot apply either one — remove one of them."
 msgstr ""
 
 #. translators: %s: error message returned by the licenses server.
-#: src/Licensing/LicenseManager.php:1011
+#: src/Licensing/LicenseManager.php:1120
 msgid "Error with PRETTYLINK_LICENSE_KEY: %s"
 msgstr ""
 
@@ -1052,20 +1680,28 @@ msgstr ""
 msgid "Pro Developer"
 msgstr ""
 
+#: src/Licensing/PlanCatalog.php:91
+msgid "One link for every social profile, and it is yours rather than a rented page. Profile, stacked buttons and social icons on your own domain, with every tap tracked."
+msgstr ""
+
 #: src/Licensing/PlanCatalog.php:97
-msgid "Wire Pretty Links into the rest of your stack. Token-authenticated REST endpoints and signed webhooks connect it to Make, Zapier, n8n, your own dashboards or your CI."
+msgid "Wire Pretty Links into the rest of your stack. A token-authenticated REST API and signed webhooks connect it to Make, Zapier, n8n, your dashboards or your CI."
 msgstr ""
 
 #: src/Licensing/PlanCatalog.php:103
-msgid "Turn a mention into a storefront. Build product cards with image, price and buy button, drop them into any post by shortcode or block, and track every click through as a pretty link."
+msgid "Turn a mention into a storefront. Drop styled product cards or grids into any post, page or Bio page by shortcode or block, with every button tracked as a pretty link."
 msgstr ""
 
 #: src/Licensing/PlanCatalog.php:109
 msgid "Own the moment before the handoff. A branded page carries your disclosure, your pitch and your calls to action, with an optional countdown, instead of dumping visitors straight onto someone else's site."
 msgstr ""
 
+#: src/Licensing/PlanCatalog.php:115
+msgid "Campaign data you can actually trust. Build source, medium, campaign, content, term and ID tags on the link form itself, so your reports never hinge on someone hand-editing a URL correctly."
+msgstr ""
+
 #: src/Licensing/PlanCatalog.php:121
-msgid "Let your team or members make their own short links on a front-end page. They get self-service, you keep one branded, tracked link namespace and hand out no wp-admin logins."
+msgid "Let your team or members make their own short links on a front-end page. They get self-service, you keep one tracked, branded link namespace and never hand out wp-admin logins."
 msgstr ""
 
 #: src/Onboarding/views/category.php:20
@@ -1361,6 +1997,7 @@ msgstr ""
 #: vendor-prefixed/caseproof/ground-level-mothership/Manager/AddonsManager.php:703
 #: vendor-prefixed/caseproof/growth-tools/src/App.php:80
 #: assets/js/build/addons.js
+#: assets/js/build/options.js
 msgid "Activate"
 msgstr ""
 
@@ -1481,6 +2118,23 @@ msgstr ""
 msgid "The add-on could not be installed."
 msgstr ""
 
+#: src/Rest/Controllers/AiController.php:176
+msgid "You are not allowed to create Application Passwords."
+msgstr ""
+
+#: src/Rest/Controllers/AiController.php:182
+msgid "Application Passwords are turned off for your account."
+msgstr ""
+
+#: src/Rest/Controllers/AiController.php:221
+msgid "You do not have permission to install or activate plugins on this site."
+msgstr ""
+
+#: src/Rest/Controllers/AiController.php:229
+#: assets/js/build/options.js
+msgid "The official WordPress MCP Adapter plugin could not be installed."
+msgstr ""
+
 #: src/Rest/Controllers/LicenseController.php:89
 msgid "Could not install the licensed edition. Please try again."
 msgstr ""
@@ -1542,31 +2196,31 @@ msgstr ""
 msgid "Invalid response from the remote server"
 msgstr ""
 
-#: src/Stripe/ConnectAjax.php:50
+#: src/Stripe/ConnectAjax.php:47
 msgid "Sorry, updating your credentials failed. (security)"
 msgstr ""
 
-#: src/Stripe/ConnectAjax.php:58
+#: src/Stripe/ConnectAjax.php:55
 msgid "Sorry, updating your credentials failed. (pmt)"
 msgstr ""
 
-#: src/Stripe/ConnectAjax.php:62
-#: src/Stripe/ConnectAjax.php:104
-#: src/Stripe/ConnectAjax.php:138
+#: src/Stripe/ConnectAjax.php:59
+#: src/Stripe/ConnectAjax.php:101
+#: src/Stripe/ConnectAjax.php:135
 msgid "Sorry, you don't have permission to do this."
 msgstr ""
 
-#: src/Stripe/ConnectAjax.php:101
-#: src/Stripe/ConnectAjax.php:118
+#: src/Stripe/ConnectAjax.php:98
+#: src/Stripe/ConnectAjax.php:115
 msgid "Sorry, the refresh failed."
 msgstr ""
 
-#: src/Stripe/ConnectAjax.php:135
-#: src/Stripe/ConnectAjax.php:142
+#: src/Stripe/ConnectAjax.php:132
+#: src/Stripe/ConnectAjax.php:139
 msgid "Sorry, the disconnect failed."
 msgstr ""
 
-#: src/Stripe/ConnectAjax.php:205
+#: src/Stripe/ConnectAjax.php:167
 msgid "Sorry, updating your credentials failed."
 msgstr ""
 
@@ -3211,10 +3865,6 @@ msgid "Fill in the target, give it a memorable name, and click Create."
 msgstr ""
 
 #: assets/js/build/add-new.js
-msgid "Create link"
-msgstr ""
-
-#: assets/js/build/add-new.js
 msgid "Save changes"
 msgstr ""
 
@@ -3364,7 +4014,7 @@ msgid "Export CSV"
 msgstr ""
 
 #: assets/js/build/clicks.js
-msgid "See breakdowns by country, device, and referrer — and route clicks based on them — with Pretty Links Pro."
+msgid "Show a sponsor exactly where their clicks came from. Pro breaks clicks down by country, device, and referrer, and can route visitors based on them."
 msgstr ""
 
 #. translators: %1$s processed clicks, %2$s total clicks.
@@ -3590,11 +4240,293 @@ msgid "Search Pretty Links"
 msgstr ""
 
 #: assets/js/build/options.js
+msgid "Unable to load AI settings."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Couldn’t save AI settings."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Connection"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Let AI assistants like Claude, Cursor and VS Code create links and pull reports for you. They connect through the free official WordPress MCP Adapter plugin and can only do what you allow below."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Access"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Read-only mode lets assistants look things up and run reports, but never create, change or delete anything. It’s on until you turn it off."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Read-only mode"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Let AI assistants make changes?"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "This lets AI assistants connected to this site create, change and delete your Pretty Links, using the actions you leave switched on."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Allow changes"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Keep read-only"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Like giving a teammate access, you’re in charge of how your assistant uses it. You can switch read-only back on at any time."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Needs WordPress 6.9 or newer"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "AI connections use the Abilities API that arrived in WordPress 6.9. Update WordPress to turn this on."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Update WordPress"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Ready to connect"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "The official WordPress MCP Adapter plugin is active. Follow the steps below to add this site to your AI assistant."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Install the official WordPress MCP Adapter plugin"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Activate the official WordPress MCP Adapter plugin"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "This free plugin from WordPress.org is what AI assistants connect to."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "This free plugin from WordPress.org is what AI assistants connect to. Ask a site administrator to install and activate it."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Install & activate"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Download it from WordPress.org and install it yourself"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "The Application Password could not be created."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Official WordPress MCP Adapter plugin detected"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "If you’ve already connected an AI assistant to this site through it, you’re all set: Pretty Links’ tools show up there automatically, so there’s nothing to reconnect. Try asking it “List my Pretty Links.” Only set up a new connection if that isn’t working."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Set up a new connection"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Already connected this site to an AI assistant through the official WordPress MCP Adapter plugin? Then you’re done: Pretty Links’ tools are already available to it."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Otherwise:"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Read the setup guide for Claude Desktop, Cursor and Claude Code"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "1. Create a password for your assistant"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Application Passwords are turned off for your account. WordPress only offers them on sites served over HTTPS, and some security plugins switch them off."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Create password & fill it in"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Manage Existing Passwords"
+msgstr ""
+
+#. translators: %s: the password's name, e.g. "Pretty Links AI (MCP) (October 22, 2026 4:58 pm)".
+#: assets/js/build/options.js
+msgid "Done. “%s” is filled in below. Copy the setup now: WordPress won’t show this password again. You can revoke it any time from your profile."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "2. Copy this into your assistant"
+msgstr ""
+
+#: assets/js/build/options.js
+#: assets/js/build/shared.js
+msgid "Copy"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Server address"
+msgstr ""
+
+#: assets/js/build/options.js
+#: assets/js/build/shared.js
+msgid "Copy URL"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Advanced mode"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Turn individual actions on or off."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Hide actions"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Show actions"
+msgstr ""
+
+#. translators: %d: number of toggles switched off.
+#: assets/js/build/options.js
+msgid "%d toggle is off."
+msgid_plural "%d toggles are off."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: comma-separated list of actions, e.g. "List links, Get link".
+#: assets/js/build/options.js
+msgid "Includes: %s."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Read-only"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Makes changes"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Other"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Pretty Links Pro"
+msgstr ""
+
+#. translators: %s: product name, e.g. "Pretty Links Pro".
+#: assets/js/build/options.js
+msgid "What assistants can do with %s."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Upgrade to let assistants do more with your links."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Unable to load AI activity."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "When"
+msgstr ""
+
+#. translators: %s: time, e.g. "5 mins".
+#: assets/js/build/options.js
+msgid "%s ago"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Assistant"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "AI assistant"
+msgstr ""
+
+#. translators: %s: user's name.
+#: assets/js/build/options.js
+msgid "as %s"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Action"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Result"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Done"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Failed"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Details"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Activity"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "What AI assistants did on this site in the last 90 days."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "Include look-ups"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "No changes made by AI assistants yet."
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "No AI activity yet."
+msgstr ""
+
+#: assets/js/build/options.js
 msgid "Reporting"
 msgstr ""
 
 #: assets/js/build/options.js
 msgid "Payments"
+msgstr ""
+
+#: assets/js/build/options.js
+msgid "AI (MCP)"
 msgstr ""
 
 #: assets/js/build/options.js
@@ -3614,6 +4546,10 @@ msgid "Connect Stripe and set defaults for your PrettyPay™ Links."
 msgstr ""
 
 #: assets/js/build/options.js
+msgid "Let AI assistants manage your links and pull reports."
+msgstr ""
+
+#: assets/js/build/options.js
 msgid "Activate your Pretty Links license to receive updates and premium add-ons."
 msgstr ""
 
@@ -3630,23 +4566,11 @@ msgid "Controls what the generated pretty link URL looks like on your site."
 msgstr ""
 
 #: assets/js/build/options.js
-msgid "Default redirect"
-msgstr ""
-
-#: assets/js/build/options.js
 msgid "Default HTTP status for new links. 301 is permanent — aggressively cached by browsers and search engines. 302 is temporary and passes referrer data more reliably. You can still override this per link on its edit screen."
 msgstr ""
 
 #: assets/js/build/options.js
-msgid "Slug character count"
-msgstr ""
-
-#: assets/js/build/options.js
 msgid "Number of random characters in each auto-generated slug. Minimum 2."
-msgstr ""
-
-#: assets/js/build/options.js
-msgid "Allow spaces in slugs"
 msgstr ""
 
 #: assets/js/build/options.js
@@ -3662,15 +4586,7 @@ msgid "Block specific slug patterns from being created. Built-in protection for 
 msgstr ""
 
 #: assets/js/build/options.js
-msgid "Reserved slug patterns"
-msgstr ""
-
-#: assets/js/build/options.js
 msgid "Patterns to block, one per line or comma-separated. Wildcards (*) are supported — e.g. \"*wp-admin*\" also blocks \"my-wp-admin-thing\"."
-msgstr ""
-
-#: assets/js/build/options.js
-msgid "Allow admins to bypass reserved slugs"
 msgstr ""
 
 #: assets/js/build/options.js
@@ -3686,15 +4602,7 @@ msgid "Applied to every new pretty link. You can still override these per link."
 msgstr ""
 
 #: assets/js/build/options.js
-msgid "Default nofollow"
-msgstr ""
-
-#: assets/js/build/options.js
 msgid "Adds rel=\"nofollow\" to every pretty link in your content, telling search engines not to pass ranking authority to the destination. Recommended for affiliate and outbound links — most affiliate programs and Google's guidelines expect it."
-msgstr ""
-
-#: assets/js/build/options.js
-msgid "Default sponsored"
 msgstr ""
 
 #: assets/js/build/options.js
@@ -3707,10 +4615,6 @@ msgstr ""
 
 #: assets/js/build/options.js
 msgid "Where the Pretty Links menu takes you."
-msgstr ""
-
-#: assets/js/build/options.js
-msgid "Make the links list the first menu item"
 msgstr ""
 
 #: assets/js/build/options.js
@@ -3743,10 +4647,6 @@ msgstr ""
 
 #: assets/js/build/options.js
 msgid "Master switch for click tracking. When off, Pretty Links stops recording clicks site-wide and the Reports page shows zeros. Individual links can still opt into tracking on their own edit screen even while this is disabled."
-msgstr ""
-
-#: assets/js/build/options.js
-msgid "Tracking mode"
 msgstr ""
 
 #: assets/js/build/options.js
@@ -3811,10 +4711,6 @@ msgid "How long click data is kept in the database before trimming."
 msgstr ""
 
 #: assets/js/build/options.js
-msgid "Auto-delete click data older than"
-msgstr ""
-
-#: assets/js/build/options.js
 msgid "Warning: this permanently deletes raw click records — deleted data cannot be recovered. A nightly background job removes click rows older than the selected window. Date-range reports past this window will show no data."
 msgstr ""
 
@@ -3859,10 +4755,6 @@ msgid "Scrubs personally-identifiable data before it lands in the database."
 msgstr ""
 
 #: assets/js/build/options.js
-msgid "Anonymize IP addresses"
-msgstr ""
-
-#: assets/js/build/options.js
 msgid "Zeroes the last octet of each visitor's IP (192.168.1.42 → 192.168.1.0) before it's stored. Recommended by GDPR, CCPA, and LGPD. City-level geo accuracy in reports drops; country-level stays intact."
 msgstr ""
 
@@ -3875,15 +4767,7 @@ msgid "Stop low-signal traffic from distorting your click counts."
 msgstr ""
 
 #: assets/js/build/options.js
-msgid "Filter bots from click counts"
-msgstr ""
-
-#: assets/js/build/options.js
-msgid "When on, Pretty Link blocks 70+ known crawlers and AI scrapers (Googlebot, GPTBot, ClaudeBot, etc.) plus matches custom patterns + CDN bot signals. With Extended tracking it also skips clients whose browser and operating system can't be identified. When off, those checks stop (Extended tracking still drops clients Matomo itself identifies as bots) — useful for security monitoring or comparing pre/post-filter numbers."
-msgstr ""
-
-#: assets/js/build/options.js
-msgid "Blocked bot user-agent patterns"
+msgid "When on, Pretty Links blocks 70+ known crawlers and AI scrapers (Googlebot, GPTBot, ClaudeBot, etc.) plus matches custom patterns + CDN bot signals. With Extended tracking it also skips clients whose browser and operating system can't be identified. When off, those checks stop (Extended tracking still drops clients Matomo itself identifies as bots) — useful for security monitoring or comparing pre/post-filter numbers."
 msgstr ""
 
 #: assets/js/build/options.js
@@ -3891,15 +4775,7 @@ msgid "Custom patterns layered on top of the built-in bot list. One pattern per 
 msgstr ""
 
 #: assets/js/build/options.js
-msgid "Blocked IP addresses"
-msgstr ""
-
-#: assets/js/build/options.js
 msgid "Traffic from these IPs is silently ignored and never counted as a click. One IP address or CIDR range per line (e.g. 10.0.0.0/8). Useful for filtering out office, staging, or test traffic."
-msgstr ""
-
-#: assets/js/build/options.js
-msgid "Allowed IP addresses"
 msgstr ""
 
 #: assets/js/build/options.js
@@ -4043,10 +4919,6 @@ msgid "The Stripe-powered paid-links feature. Turning this off hides the PrettyP
 msgstr ""
 
 #: assets/js/build/options.js
-msgid "Enable PrettyPay™"
-msgstr ""
-
-#: assets/js/build/options.js
 msgid "Enabled"
 msgstr ""
 
@@ -4072,11 +4944,6 @@ msgstr ""
 
 #: assets/js/build/options.js
 msgid "Share this link with subscribers so they can manage their recurring PrettyPay™ Link subscriptions. It redirects to your configured Stripe Customer Portal."
-msgstr ""
-
-#: assets/js/build/options.js
-#: assets/js/build/shared.js
-msgid "Copy URL"
 msgstr ""
 
 #: assets/js/build/options.js
@@ -4331,7 +5198,7 @@ msgstr ""
 
 #. translators: %s is a comma-separated list of column names.
 #: assets/js/build/options.js
-msgid "This file contains Pro-only column(s): %s. They will be ignored on this Lite site — install Pretty Links Pro to import them."
+msgid "This file contains Pro-only column(s): %s. They will be ignored — install Pretty Links Pro to import them."
 msgstr ""
 
 #: assets/js/build/options.js
@@ -4390,10 +5257,6 @@ msgstr ""
 
 #: assets/js/build/shared.js
 msgid "Copied"
-msgstr ""
-
-#: assets/js/build/shared.js
-msgid "Copy"
 msgstr ""
 
 #: assets/js/build/shared.js
@@ -4842,15 +5705,7 @@ msgid "Reset clicks"
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "Duplicate link"
-msgstr ""
-
-#: assets/js/build/shared.js
 msgid "Trash link"
-msgstr ""
-
-#: assets/js/build/shared.js
-msgid "Restore link"
 msgstr ""
 
 #: assets/js/build/shared.js
@@ -5079,67 +5934,67 @@ msgid "Save PrettyPay™ Link"
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "Bulletproof Payments"
+msgid "Secure checkout"
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "Bank-grade security your customers actually trust."
+msgid "Payments run through Stripe, so card details never touch your site."
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "Sell Everywhere"
+msgid "Sell worldwide"
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "135+ currencies, instant global reach. Paris, Tokyo, Topeka — take their money."
+msgid "Stripe handles 135+ currencies, so buyers can pay from almost anywhere."
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "One Link. Any Channel."
+msgid "One link, anywhere"
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "Drop it in emails, Instagram bios, TikToks, DMs — if it’s online, it’s selling."
+msgid "Share it in emails, bios, videos, posts or DMs. It’s just a link on your own domain."
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "Cash in Your Pocket, Fast"
+msgid "Paid straight to you"
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "Funds hit your account in days, not decades."
+msgid "Money goes to your own Stripe account. No store needed."
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "See Every Sale"
+msgid "Track every click"
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "Rich tracking and analytics so you know exactly what’s crushing it."
+msgid "Each PrettyPay™ link is tracked like any other Pretty Link, so you can see where buyers came from."
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "Zero Code Required"
+msgid "No code needed"
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "If you can click a button, you can start collecting."
+msgid "Connect Stripe, name a price, and share the link."
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "Turn Clicks Into Sales — Instantly."
+msgid "Turn a link into a checkout"
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "Stop waiting. Start selling. Connect Stripe to your PrettyPay™ links and every click becomes a chance to close — one-tap checkout, money in your account, zero friction between “interested” and “paid.”"
+msgid "Sell an e-book, course, download or subscription with a single link. Connect Stripe and anyone who clicks your PrettyPay™ link goes straight to checkout."
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "Why Stripe + PrettyPay™ = Pure Profit Magic"
+msgid "Why PrettyPay™ links"
 msgstr ""
 
 #: assets/js/build/shared.js
-msgid "Flip the switch. Watch the sales roll in. Your next sale is one click away."
+msgid "Connect Stripe to create your first PrettyPay™ link."
 msgstr ""
 
 #: assets/js/build/shared.js
@@ -5184,6 +6039,18 @@ msgstr ""
 
 #: assets/js/build/shared.js
 msgid "No thanks"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Example prompts"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Try asking:"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Copy prompt"
 msgstr ""
 
 #: assets/js/build/shared.js
@@ -5443,6 +6310,70 @@ msgstr ""
 
 #: assets/js/build/shared.js
 msgid "Dismiss tip"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Advanced reports"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Manage custom reports"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Manage categories"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Check link health"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Get clicks over time"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Get click breakdown"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Get split test results"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "List custom reports"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Get custom report results"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Create custom report"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Update custom report"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Delete custom report"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "List link categories"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Create link category"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Update link category"
+msgstr ""
+
+#: assets/js/build/shared.js
+msgid "Delete link category"
 msgstr ""
 
 #: assets/js/build/shared.js
