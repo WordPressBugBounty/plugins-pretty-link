@@ -81,6 +81,49 @@ use PrettyLinks\Updates\PluginInformation;
 class Bootstrap extends BaseBootstrap
 {
     /**
+     * Lets the plugin run on a PHP version below its declared minimum, with a
+     * warning for admins.
+     *
+     * WordPress checks the minimum when a plugin is installed or activated, but
+     * not when it updates one in the background, and an error thrown while the
+     * plugin loads takes the whole site down.
+     */
+    protected function assertMeetsPHPVersionRequirements(): void
+    {
+        $name     = $this->config()->getName();
+        $required = $this->config()->getRequiresPHP();
+
+        if (version_compare(PHP_VERSION, $required, '>=')) {
+            return;
+        }
+
+        add_action('admin_notices', static function () use ($name, $required): void {
+            if (!current_user_can('activate_plugins')) {
+                return;
+            }
+
+            printf(
+                '<div class="notice notice-error"><p>%s</p></div>',
+                esc_html(sprintf(
+                    // Translators: %1$s: the plugin name, %2$s: the minimum PHP version, %3$s: the PHP version in use.
+                    __('%1$s requires PHP %2$s or newer. This site is running PHP %3$s. Please ask your web host to upgrade PHP.', 'pretty-link'),
+                    $name,
+                    $required,
+                    PHP_VERSION
+                ))
+            );
+        });
+    }
+
+    /**
+     * Lets the plugin run on a WordPress version below its declared minimum, for
+     * the same reason.
+     */
+    protected function assertMeetsWPVersionRequirements(): void
+    {
+    }
+
+    /**
      * Register container parameters, providers, services, and the
      * Mothership-to-`prli_*` event bridges that wire up licensing and
      * add-on management. Runs once during plugin bootstrap.

@@ -7,7 +7,7 @@ Plugin URI: https://prettylinks.com/
 Description: Branded, trackable short links on your own domain, for everything you share. Now with AI that manages them for you.
 Author: Pretty Links
 Author URI: https://prettylinks.com
-Version: 4.0.19
+Version: 4.0.20
 Requires at least: 6.5
 Requires PHP: 8.1
 License: GPLv2 or later

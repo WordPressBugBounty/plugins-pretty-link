@@ -29,7 +29,7 @@ final class Announcement
 
         $message = sprintf(
             // translators: %1$s: open link, %2$s: close link.
-            __('New: AI assistants like Claude, Cursor and VS Code can now create your Pretty Links and pull your click reports. %1$sSet up AI (MCP)%2$s', 'pretty-link'),
+            __('New: AI assistants like Claude, Grok Build and VS Code can now create your Pretty Links and pull your click reports. %1$sSet up AI (MCP)%2$s', 'pretty-link'),
             '<a href="' . esc_url(admin_url('admin.php?page=' . Options::SLUG . '#ai')) . '">',
             '</a>'
         );

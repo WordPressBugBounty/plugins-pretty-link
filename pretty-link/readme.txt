@@ -5,7 +5,7 @@ Tags: url shortener, link tracking, affiliate links, link management, ai
 Requires at least: 6.5
 Requires PHP: 8.1
 Tested up to: 7.1
-Stable tag: 4.0.19
+Stable tag: 4.0.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,7 +38,7 @@ Every click is logged with the referrer, browser, OS and host, and the plugin ke
 
 ## New: manage your links with AI 🤖
 
-You can now ask an AI assistant to handle your links for you. Pretty Links works with **Claude**, **OpenAI Codex**, **Cursor**, **VS Code** and other apps that support MCP (the Model Context Protocol). Connect it once, then just ask:
+You can now ask an AI assistant to handle your links for you. Pretty Links works with **Claude**, **OpenAI Codex**, **Grok Build**, **VS Code** and other apps that support MCP (the Model Context Protocol). Connect it once, then just ask:
 
 * *"Make a link called /spring-sale that goes to my new landing page."*
 * *"Which 10 links got the most clicks last month?"*
@@ -74,7 +74,7 @@ Want to sell something? PrettyPay™ turns a link into a Stripe checkout you can
 ## Features ✔️
 
 **[🤖 Manage Links with AI (MCP)](https://prettylinks.com/docs/connect-ai-assistants/?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=ai)**
-Ask Claude, Codex, Cursor or another MCP-compatible assistant to create links, edit them and pull click reports. Read-only mode, on/off switches and an activity log keep you in control.
+Ask Claude, Codex, Grok Build or another MCP-compatible assistant to create links, edit them and pull click reports. Read-only mode, on/off switches and an activity log keep you in control.
 
 **[🔗 Branded Short Links on Your Own Domain](https://prettylinks.com/about?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=features)**
 Turn any long URL into a clean, branded short link in seconds.
@@ -209,16 +209,16 @@ The in-plugin onboarding wizard walks you through the basics. For deeper docs, s
 Pro includes six add-ons: **Link in Bio**, **Developer Tools**, **Product Displays**, **Splash Pages**, **UTMs**, and **User Links**. Link in Bio and Developer Tools are available on Marketer and above; the rest are on Executive. See the [add-ons page](https://prettylinks.com/add-ons/?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=faq) for details.
 
 = Can I manage Pretty Links with AI? =
-Yes. Pretty Links works with AI assistants that support the Model Context Protocol (MCP), such as Claude Desktop, Claude Code, OpenAI Codex, Cursor and VS Code. It uses the free official WordPress MCP Adapter plugin, which you can install from **Pretty Links → Options → AI (MCP)**. It needs WordPress 6.9 or newer. [See the setup guide](https://prettylinks.com/docs/connect-ai-assistants/?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=ai).
+Yes. Pretty Links works with AI assistants that support the Model Context Protocol (MCP), such as Claude Desktop, Claude Code, OpenAI Codex, Grok Build and VS Code. It uses the free official WordPress MCP Adapter plugin, which you can install from **Pretty Links → Options → AI (MCP)**. It needs WordPress 6.9 or newer. [See the setup guide](https://prettylinks.com/docs/connect-ai-assistants/?utm_source=wordpress.org&utm_medium=lite_plugin_listing&utm_content=ai).
 
 = Is it safe to let an AI assistant manage my links? =
 Yes, you stay in charge. It starts in read-only mode, so it can look things up and run reports but can't change anything until you turn that off. You can switch whole areas on or off (like "Create & edit links"), it can never do more than the WordPress user it signs in as, and an activity log shows everything it did over the last 90 days.
 
 = Does the AI feature cost extra? =
-No. The AI tools are free in Pretty Links, and Pro adds more. You'll need your own AI app (like Claude, Codex or Cursor), which may have its own pricing.
+No. The AI tools are free in Pretty Links, and Pro adds more. You'll need your own AI app (like Claude, Codex or Grok Build), which may have its own pricing.
 
 = Does it work with ChatGPT or Claude in the browser? =
-Not yet. The web versions of ChatGPT and Claude need a kind of sign-in that WordPress doesn't offer on its own. Desktop and developer apps like Claude Desktop, Claude Code, OpenAI Codex, Cursor and VS Code work today.
+Not yet. The web versions of ChatGPT and Claude need a kind of sign-in that WordPress doesn't offer on its own. Desktop and developer apps like Claude Desktop, Claude Code, OpenAI Codex, Grok Build and VS Code work today.
 
 = Is Pretty Links translatable? =
 Yes. Pretty Links is ready to translate. See our [translation guide](https://prettylinks.com/docs/translating-pretty-link-pro/) for instructions.
@@ -244,6 +244,12 @@ Stripe's standard processing fees always apply. Pretty Links adds no extra fee f
 8. Import links from a spreadsheet and export everything to CSV. Your data is never locked in.
 
 == Changelog ==
+
+= 4.0.20 =
+* Fixed a crash on sites running a PHP version older than 8.1. Admins now see a notice instead.
+* Fixed Amazon links showing a blank page with Pretty Bar or Cloak; they now always redirect.
+* Fixed the Pretty Bar Share button so it shares your pretty link and clicks are tracked.
+* Fixed some post types missing from the Replacements and Auto-Create options.
 
 = 4.0.19 =
 * Security: fixed a CSRF issue on the Links page. Thanks to Santh for responsibly disclosing via Patchstack.
