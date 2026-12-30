@@ -107,11 +107,11 @@ class CsvSampleGenerator
         if ($fh === false) {
             return '';
         }
-        fputcsv($fh, $columns);
+        fputcsv($fh, $columns, ',', '"', '\\');
         foreach ($rows as $row) {
             fputcsv($fh, array_map(static function (string $col) use ($row): string {
                 return (string) ($row[$col] ?? '');
-            }, $columns));
+            }, $columns), ',', '"', '\\');
         }
         rewind($fh);
         $out = stream_get_contents($fh);

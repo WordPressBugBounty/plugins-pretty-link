@@ -5,7 +5,7 @@ Tags: url shortener, link tracking, affiliate links, link management, ai
 Requires at least: 6.5
 Requires PHP: 8.1
 Tested up to: 7.1
-Stable tag: 4.0.20
+Stable tag: 4.0.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -244,6 +244,9 @@ Stripe's standard processing fees always apply. Pretty Links adds no extra fee f
 8. Import links from a spreadsheet and export everything to CSV. Your data is never locked in.
 
 == Changelog ==
+
+= 4.0.21 =
+* Fixed PHP 8.5 warnings when importing and exporting CSV files.
 
 = 4.0.20 =
 * Fixed a crash on sites running a PHP version older than 8.1. Admins now see a notice instead.

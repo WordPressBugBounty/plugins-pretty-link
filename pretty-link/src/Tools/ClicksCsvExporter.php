@@ -125,7 +125,7 @@ class ClicksCsvExporter extends ChunkedCsvExporter
         if ($fh === false) {
             return '';
         }
-        fputcsv($fh, $columns);
+        fputcsv($fh, $columns, ',', '"', '\\');
         foreach ($rows as $row) {
             fputcsv($fh, array_map(
                 function (string $col) use ($row): string {
@@ -134,7 +134,7 @@ class ClicksCsvExporter extends ChunkedCsvExporter
                     return $this->formatCell($col, $row);
                 },
                 $columns
-            ));
+            ), ',', '"', '\\');
         }
         rewind($fh);
         $out = stream_get_contents($fh);

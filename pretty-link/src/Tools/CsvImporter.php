@@ -151,7 +151,7 @@ class CsvImporter
         }
 
         $lines  = preg_split('/\r\n|\r|\n/', $csv) ?: [];
-        $header = str_getcsv((string) array_shift($lines));
+        $header = str_getcsv((string) array_shift($lines), ',', '"', '\\');
         $header = array_map('strval', $header);
 
         $rows        = [];
@@ -161,7 +161,7 @@ class CsvImporter
             if ($line === '') {
                 continue;
             }
-            $fields = str_getcsv($line);
+            $fields = str_getcsv($line, ',', '"', '\\');
             if (count($fields) !== count($header)) {
                 $countErrors[] = [
                     'row'     => $rowNum,

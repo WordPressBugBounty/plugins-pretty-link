@@ -135,7 +135,7 @@ abstract class ChunkedCsvExporter
             ];
         }
         if ($offset === 0) {
-            fputcsv($fh, $columns);
+            fputcsv($fh, $columns, ',', '"', '\\');
         }
         foreach ($rows as $row) {
             fputcsv($fh, array_map(
@@ -143,7 +143,7 @@ abstract class ChunkedCsvExporter
                     return $this->formatCell($col, $row);
                 },
                 $columns
-            ));
+            ), ',', '"', '\\');
         }
         rewind($fh);
         $out = stream_get_contents($fh);
@@ -178,7 +178,7 @@ abstract class ChunkedCsvExporter
         if ($fh === false) {
             return '';
         }
-        fputcsv($fh, $columns);
+        fputcsv($fh, $columns, ',', '"', '\\');
 
         $batch = static::DEFAULT_CHUNK_SIZE;
         for ($offset = 0; $offset < $total; $offset += $batch) {
@@ -192,7 +192,7 @@ abstract class ChunkedCsvExporter
                         return $this->formatCell($col, $row);
                     },
                     $columns
-                ));
+                ), ',', '"', '\\');
             }
         }
 
